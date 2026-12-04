@@ -504,6 +504,10 @@ form.addEventListener('submit', async (ev) => {
       const r = await fetch(CFG.agendaUrl, { method: 'POST', body: JSON.stringify(payload) });
       const j = await r.json();
       if (!j.ok) {
+        if (j.error === 'limite') {
+          setErr('hora', 'Ya tenemos tu solicitud. Te escribimos por WhatsApp para confirmar.');
+          return;
+        }
         if (j.error === 'ocupado') {
           setErr('hora', 'Alguien acaba de tomar esa hora. Elige otra.');
           cargarHoras(d.fecha);

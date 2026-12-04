@@ -30,12 +30,16 @@ function doPost(e) {
     lock.waitLock(10000);
     const d = JSON.parse((e && e.postData && e.postData.contents) || '{}');
 
+    // Protección anti-spam (03/12/2026)
+    if (d.sitio) return json_({ ok: true });                 // trampa para bots: se finge éxito y no se guarda nada
     const error = validar_(d);
     if (error) return json_({ ok: false, error: error });
+    const freno = frenoAbuso_(d); if (freno) return json_({ ok: false, error: freno });
 
     const inicio = fecha_(d.fecha, d.hora);
     const fin = new Date(inicio.getTime() + AJUSTES.DURACION_MIN * 60000);
     if (inicio.getTime() < Date.now() + 60 * 60000) return json_({ ok: false, error: 'pasada' });
+    if (inicio.getTime() > Date.now() + 30 * 86400000) return json_({ ok: false, error: 'fecha' });   // máximo 30 días adelante
 
     const cal = calendario_();
     if (cal.getEvents(inicio, fin).length) return json_({ ok: false, error: 'ocupado' });
@@ -55,7 +59,7 @@ function doPost(e) {
     ].filter(String).join('\n');
 
     const opciones = { description: descripcion, location: d.modalidad === 'En mi taller' ? d.lugar : 'Videollamada' };
-    if (d.correo) { opciones.guests = d.correo; opciones.sendInvites = true; }
+    // Ya no se manda invitación automática al correo del formulario (nadie puede usar tu cuenta para mandar correos a terceros)
     const ev = cal.createEvent('Demo Engrana: ' + d.taller + ' (' + d.atiende + ')', inicio, fin, opciones);
     ev.setColor(CalendarApp.EventColor.BLUE);
     ev.addPopupReminder(60);
@@ -124,4 +128,21 @@ function json_(o) {
 function probarPermisos() {
   console.log(calendario_().getName());
   console.log(JSON.stringify(horasOcupadas_(Utilities.formatDate(new Date(), 'America/Guatemala', 'yyyy-MM-dd'))));
+}
+
+/* Freno de abuso: máx. 3 solicitudes por WhatsApp al día, 15 por hora en total, sin enlaces ni HTML */
+function frenoAbuso_(d) {
+  var cache = CacheService.getScriptCache();
+  var tel = String(d.whatsapp || '').replace(/\D/g, '');
+  var hora = Utilities.formatDate(new Date(), 'America/Guatemala', 'yyyyMMddHH');
+  var dia = hora.slice(0, 8);
+  var libres = [d.nombre, d.taller, d.lugar].join(' ');
+  if (/https?:\/\/|www\.|<[a-z\/!]|\[url/i.test(libres)) return 'datos';
+  var kTel = 'ag_tel_' + tel + '_' + dia, nTel = Number(cache.get(kTel) || 0);
+  if (nTel >= 3) return 'limite';
+  var kHora = 'ag_hora_' + hora, nHora = Number(cache.get(kHora) || 0);
+  if (nHora >= 15) return 'limite';
+  cache.put(kTel, String(nTel + 1), 86400);
+  cache.put(kHora, String(nHora + 1), 3600);
+  return '';
 }

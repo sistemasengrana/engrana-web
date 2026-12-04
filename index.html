@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com">
 <link rel="dns-prefetch" href="https://script.googleusercontent.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zNN17nTvsQjfMOw2KUQFIIKUBVi7TCjoaizuzmhSIHc=' 'sha256-zWDuFgnFOydRDSRonbw9XJvuX0Xw5Tj0N1mm8310QU0=' 'sha256-9dbSEAOEBxLagyTRkvlB8ahOG8rSXffzCMfVyiJuPQY=' https://cdn.jsdelivr.net https://connect.facebook.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com https://unpkg.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://*.googleusercontent.com https://cdn.jsdelivr.net https://unpkg.com https://www.facebook.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://script.google.com https://*.googleusercontent.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <script>
   /* iPhone/iPad: evita el zoom automático al tocar un campo. iOS ignora maximum-scale para el pellizco,
      así que el cliente puede seguir ampliando con los dedos. Solo se aplica en iPhone/iPad. */
@@ -99,7 +100,7 @@
 
 <!-- ===================== APP DEL TALLER ===================== -->
 <div id="app" class="hidden">
-  <iframe id="marco" title="Sistema de órdenes" allow="camera *; microphone *; clipboard-read *; clipboard-write *; fullscreen *; geolocation *"></iframe>
+  <iframe id="marco" title="Sistema de órdenes" allow="camera *; clipboard-write *; fullscreen *"></iframe>
   <div id="splash">
     <div class="sp" role="status" aria-live="polite">
       <svg aria-hidden="true"><use href="#engrane"/></svg>
@@ -487,7 +488,7 @@
       <a href="/privacidad.html">Privacidad</a> ·
       <a href="/cookies.html">Cookies</a> ·
       <a href="/terminos.html">Términos</a> ·
-      <a href="#" onclick="window.engranaConsent&&engranaConsent.abrir();return false">Preferencias de cookies</a>
+      <a href="#" id="pref-cookies">Preferencias de cookies</a>
       </p>
       <p class="hidden" id="seguir">¿Ya eres cliente? <a href="#" id="seguir-a">Entrar a mi taller</a></p>
     </div>
@@ -516,6 +517,9 @@
   if (soporte) history.replaceState(null, '', location.pathname + location.search);
   var slug = String(qs.get('n') || '').trim().toLowerCase();
   if (!codigoOk(slug) && (qs.has('pwa') || esApp())) slug = leer('localStorage', 'engrana_taller') || '';
+
+  var pc = $('pref-cookies');
+  if (pc) pc.addEventListener('click', function (ev) { ev.preventDefault(); if (window.engranaConsent) window.engranaConsent.abrir(); });
 
   if (codigoOk(slug)) iniciarApp(slug);
   else mostrarInicio();
