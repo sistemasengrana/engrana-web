@@ -1,7 +1,7 @@
 /* Engrana · página de inicio interactiva
    Un solo estado manda en toda la página: ¿carro o moto? */
 const CFG = window.ENGRANA_CONFIG || {};
-const WA = (window.ENGRANA && window.ENGRANA.whatsapp) || '50240497833';
+const WA = (window.ENGRANA && window.ENGRANA.whatsapp) || '50245931566';
 const root = document.documentElement;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, c = document) => c.querySelector(s);
