@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /manager/
+Allow: /
+
+Sitemap: https://sistemasengrana.com/sitemap.xml
