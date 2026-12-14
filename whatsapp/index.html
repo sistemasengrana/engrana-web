@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Engrana · Su WhatsApp contesta a los clientes del taller mientras usted duerme</title>
+<meta name="description" content="Para dueños de talleres en Guatemala. Engrana contesta por WhatsApp en qué va cada vehículo, manda la cotización para autorizar con un botón y guarda cada orden. Plan Pro Q497 al mes, 30 días sin pagar.">
+<meta name="theme-color" content="#0b1324">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noche:#0b1324; --noche-2:#121c33; --tinta:#0f172a; --texto:#334155; --suave:#475569;
+  --lienzo:#f3f5f9; --blanco:#fff; --azul:#2563eb; --azul-osc:#1d4ed8; --turquesa:#0d9488;
+  --verde:#15803d; --verde-osc:#116632; --luna:#cbd5e1; --borde:#dbe2ec;
+  --wa-fondo:#0f1a2e; --wa-cliente:#1f2c44; --wa-bot:#14532d;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --display:"Poppins",system-ui,sans-serif; --cuerpo:"Nunito",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--cuerpo);font-size:1.0625rem;line-height:1.6;color:var(--texto);background:var(--lienzo);padding-bottom:88px}
+::selection{background:#bfdbfe;color:var(--tinta)}
+a{color:inherit}
+:focus-visible{outline:3px solid #93c5fd;outline-offset:3px;border-radius:10px}
+.envoltura{width:min(100% - 2.5rem,1080px);margin-inline:auto}
+
+/* ---------- Noche ---------- */
+.noche{background:radial-gradient(120% 70% at 85% 0%,#1b2a4d 0%,var(--noche) 60%);color:#e2e8f0;position:relative;overflow:hidden}
+.noche::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 72% 12%,#fff6 50%,transparent 51%),radial-gradient(1.4px 1.4px at 40% 6%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 90% 34%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 22% 40%,#fff4 50%,transparent 51%);pointer-events:none}
+.barra{display:flex;align-items:center;gap:.6rem;padding:1.1rem 0}
+.barra svg{width:34px;height:34px}
+.marca{font-family:var(--display);font-weight:600;font-size:1.35rem;letter-spacing:-.02em;color:#fff}
+.heroe{display:grid;gap:2.5rem;padding:1.5rem 0 3.5rem;position:relative}
+.para{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;font-size:1rem;color:#fff;background:#ffffff14;border:1px solid #ffffff26;padding:.45rem .9rem;border-radius:999px}
+.para svg{width:18px;height:18px;flex:none}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,1.3rem + 4.2vw,3.9rem);line-height:1.08;letter-spacing:-.03em;color:#fff;margin-top:1.1rem;text-wrap:balance}
+h1 .luna{color:#fde68a}
+.bajada{font-size:1.15rem;color:var(--luna);margin-top:1.1rem;max-width:34rem}
+.accion{margin-top:1.8rem;display:grid;gap:.75rem;justify-items:start}
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:56px;padding:.9rem 1.6rem;border-radius:14px;background:var(--verde);color:#fff;font-family:var(--cuerpo);font-weight:700;font-size:1.1rem;text-decoration:none;box-shadow:0 10px 24px -10px #15803dcc,0 2px 4px #0003;transition:transform .2s var(--ease),background .2s}
+.boton:hover{background:var(--verde-osc);transform:translateY(-2px)}
+.boton:active{transform:translateY(0) scale(.98)}
+.boton svg{width:22px;height:22px;flex:none}
+.sin-riesgo{font-size:.95rem;color:var(--luna)}
+
+/* Celular */
+.celular{justify-self:center;width:min(100%,340px);background:#060b16;border-radius:38px;padding:10px;box-shadow:0 40px 80px -30px #000c,0 0 0 1px #ffffff1a}
+.pantalla{background:var(--wa-fondo);border-radius:30px;overflow:hidden}
+.estado-cel{display:flex;justify-content:space-between;padding:.7rem 1.2rem .3rem;font-size:.8rem;color:#94a3b8;font-variant-numeric:tabular-nums}
+.chat-cab{display:flex;align-items:center;gap:.6rem;padding:.6rem 1rem;border-bottom:1px solid #ffffff12}
+.avatar{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.avatar svg{width:24px;height:24px}
+.chat-cab b{display:block;color:#fff;font-size:.95rem;line-height:1.2}
+.chat-cab small{color:#94a3b8;font-size:.78rem}
+.chat{display:flex;flex-direction:column;gap:.55rem;padding:1rem .9rem 1.2rem;min-height:300px}
+.dia{align-self:center;font-size:.72rem;color:#94a3b8;background:#ffffff0f;padding:.2rem .6rem;border-radius:6px}
+.msj{max-width:85%;padding:.55rem .75rem .4rem;border-radius:12px;font-size:.92rem;line-height:1.4;color:#f1f5f9}
+.msj time{display:block;text-align:right;font-size:.68rem;color:#cbd5e1b3;margin-top:.15rem;font-variant-numeric:tabular-nums}
+.cliente{align-self:flex-start;background:var(--wa-cliente);border-top-left-radius:4px}
+.bot{align-self:flex-end;background:var(--wa-bot);border-top-right-radius:4px}
+.escribiendo{align-self:flex-end;display:flex;gap:4px;padding:.7rem .8rem;background:var(--wa-bot);border-radius:12px;border-top-right-radius:4px}
+.escribiendo i{width:6px;height:6px;border-radius:50%;background:#bbf7d0;animation:punto 1s infinite}
+.escribiendo i:nth-child(2){animation-delay:.15s}.escribiendo i:nth-child(3){animation-delay:.3s}
+@keyframes punto{0%,60%,100%{opacity:.3}30%{opacity:1}}
+.nota-ejemplo{text-align:center;font-size:.8rem;color:#94a3b8;margin-top:.8rem}
+
+/* Aparición única del chat (momento firmado) */
+.js .chat .aparece{opacity:0;transform:translateY(8px)}
+.js .chat .aparece.ver{opacity:1;transform:none;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.js .escribiendo{display:none}
+.js .escribiendo.ver{display:flex}
+
+/* ---------- Problema ---------- */
+.problema{background:var(--blanco);padding:4.5rem 0 4rem;border-bottom:1px solid var(--borde)}
+.dolores{list-style:none;padding:0;margin-top:2rem;display:grid;gap:0}
+.dolores li{padding:1.6rem 0;border-top:1px solid var(--borde);display:grid;grid-template-columns:40px 1fr;gap:1rem}
+.dolores li:last-child{border-bottom:1px solid var(--borde)}
+.dolor-ico{width:40px;height:40px;border-radius:12px;background:#fee2e2;display:grid;place-items:center}
+.dolor-ico svg{width:22px;height:22px;stroke:#b91c1c;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dolores h3{font-family:var(--display);font-weight:600;font-size:1.2rem;line-height:1.3;color:var(--tinta);letter-spacing:-.01em}
+.dolores p{margin-top:.4rem;max-width:60ch}
+.origen{margin-top:2rem;font-size:1.1rem;color:var(--tinta);font-weight:600;max-width:48ch}
+
+/* Comparación */
+.compara{margin-top:2.5rem;border-radius:20px;overflow:hidden;border:1px solid var(--borde);display:grid;grid-template-columns:1fr 1fr}
+.compara div{padding:1rem 1.1rem;font-size:.98rem;line-height:1.45;border-top:1px solid var(--borde)}
+.compara .cab{border-top:0;font-weight:700;font-size:.95rem}
+.compara .hoy{background:#f8fafc;color:var(--suave)}
+.compara .con{background:#eff6ff;color:var(--tinta);border-left:1px solid #bfdbfe}
+.compara .con.cab{background:var(--azul);color:#fff;border-left-color:var(--azul)}
+
+/* ---------- Día ---------- */
+.dia-sec{padding:4.5rem 0 3.5rem}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,1.2rem + 2.4vw,2.6rem);line-height:1.15;letter-spacing:-.025em;color:var(--tinta);text-wrap:balance;max-width:22ch}
+.beneficios{list-style:none;padding:0;margin-top:2.4rem;display:grid;gap:2rem}
+.beneficios li{display:grid;grid-template-columns:52px 1fr;gap:1rem;align-items:start}
+.icono{width:52px;height:52px;border-radius:16px;background:#dbeafe;display:grid;place-items:center}
+.icono svg{width:26px;height:26px;stroke:var(--azul);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.beneficios h3{font-family:var(--cuerpo);font-weight:700;font-size:1.15rem;color:var(--tinta);line-height:1.3}
+.beneficios p{margin-top:.3rem;max-width:58ch}
+
+/* ---------- Precio ---------- */
+.precio-sec{padding:1rem 0 4.5rem}
+.precio{background:var(--blanco);border:1px solid var(--borde);border-radius:24px;padding:2rem 1.5rem;box-shadow:0 24px 48px -28px #0f172a40;display:grid;gap:1.8rem}
+.precio h2{font-size:clamp(1.45rem,1.1rem + 1.8vw,2.1rem);max-width:26ch}
+.plan{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem .9rem}
+.plan-nombre{width:100%;font-weight:700;color:var(--azul);font-size:1.05rem}
+.monto{font-family:var(--display);font-weight:700;font-size:clamp(3rem,2.2rem + 4vw,4.4rem);letter-spacing:-.035em;color:var(--tinta);line-height:1;font-variant-numeric:tabular-nums}
+.monto small{font-size:.32em;font-weight:600;letter-spacing:0;color:var(--suave)}
+.por-dia{color:var(--suave);font-size:1rem;width:100%}
+.regular{width:100%;font-size:.95rem;color:#64748b}
+.regular s{text-decoration-color:#dc2626;text-decoration-thickness:2px}
+.lanzamiento{display:inline-block;font-size:.85rem;font-weight:700;color:#9a3412;background:#ffedd5;padding:.2rem .6rem;border-radius:999px}
+.escasez{display:flex;gap:.7rem;align-items:flex-start;font-size:1rem;line-height:1.5;color:#7c2d12;background:#ffedd5;border:1px solid #fdba74;border-radius:14px;padding:.9rem 1rem}
+.escasez svg{width:22px;height:22px;flex:none;margin-top:1px;fill:none;stroke:#c2410c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.escasez strong{color:#7c2d12}
+
+/* Preguntas */
+.faq-sec{padding:0 0 4.5rem}
+.faq{margin-top:1.5rem;border-top:1px solid var(--borde)}
+.faq details{border-bottom:1px solid var(--borde)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.15rem 0;font-weight:700;color:var(--tinta);font-size:1.05rem;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:12px;height:12px;border-right:2px solid var(--azul);border-bottom:2px solid var(--azul);transform:rotate(45deg) translateY(-3px);transition:transform .25s var(--ease)}
+.faq details[open] summary::after{transform:rotate(225deg) translateY(-3px)}
+.faq p{padding:0 0 1.2rem;max-width:62ch}
+.pasos{list-style:none;padding:0;display:grid;gap:.9rem;counter-reset:p}
+.pasos li{display:grid;grid-template-columns:30px 1fr;gap:.8rem;align-items:start}
+.pasos li::before{counter-increment:p;content:counter(p);width:30px;height:30px;border-radius:50%;background:var(--tinta);color:#fff;font-weight:700;font-size:.9rem;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.pasos strong{color:var(--tinta)}
+.accion-precio{justify-items:stretch}
+.accion-precio .boton{width:100%;white-space:nowrap;padding-inline:1rem}
+
+footer{padding:2rem 0 2.5rem;color:var(--suave);font-size:.9rem;border-top:1px solid var(--borde)}
+.pie{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 1.5rem}
+.pie a{color:var(--suave);text-underline-offset:3px;display:inline-block;padding:.35rem 0}
+.pie a:hover{color:var(--azul)}
+
+/* Botón fijo en celular */
+.fijo{position:fixed;inset:auto 0 0 0;padding:.75rem 1rem calc(.75rem + env(safe-area-inset-bottom));background:#0b1324f2;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:10;transform:translateY(110%);transition:transform .35s var(--ease)}
+.fijo.ver{transform:none}
+.fijo .boton{width:100%}
+
+@media (min-width:860px){
+  body{padding-bottom:0}
+  .heroe{grid-template-columns:1.15fr .85fr;align-items:center;padding:3rem 0 5rem}
+  .beneficios{grid-template-columns:repeat(3,1fr);gap:2.5rem}
+  .beneficios li{grid-template-columns:1fr}
+  .precio{grid-template-columns:1.1fr 1fr;padding:3rem;align-items:center}
+  .precio .accion-precio{grid-column:1/-1}
+  .fijo{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  .js .chat .aparece{opacity:1;transform:none}
+}
+</style>
+<meta name="robots" content="noindex">
+<!-- Píxel de Meta: Engrana Embudo -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','3377564299101094');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=3377564299101094&ev=PageView&noscript=1"></noscript>
+</head>
+<body>
+<script>document.documentElement.className='js'</script>
+
+<!-- Ícono de Engrana (engranaje con burbuja), del archivo 5-Marca/logo -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="engrana" viewBox="70 55 375 365">
+    <g fill="#2563EB" stroke="#2563EB" stroke-width="24" stroke-linejoin="round"><path d="M278.7,97 L299.1,72.1 L353.1,94.5 L349.9,126.5 L373.5,150.1 L405.5,146.9 L427.9,200.9 L403,221.3 L403,254.7 L427.9,275.1 L405.5,329.1 L373.5,325.9 L349.9,349.5 L353.1,381.5 L299.1,403.9 L278.7,379 L245.3,379 L224.9,403.9 L170.9,381.5 L174.1,349.5 L150.5,325.9 L118.5,329.1 L96.1,275.1 L121,254.7 L121,221.3 L96.1,200.9 L118.5,146.9 L150.5,150.1 L174.1,126.5 L170.9,94.5 L224.9,72.1 L245.3,97 Z"/><path d="M205.7,344 L85.1,397.3 L156,294.3 Z"/></g>
+    <circle cx="262" cy="238" r="96" fill="#fff"/><circle cx="218" cy="238" r="17" fill="#2563EB"/><circle cx="262" cy="238" r="17" fill="#2563EB"/><circle cx="306" cy="238" r="17" fill="#2563EB"/>
+  </symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3Z"/></symbol>
+</svg>
+
+<header class="noche">
+  <div class="envoltura">
+    <div class="barra"><svg aria-hidden="true"><use href="#engrana"/></svg><span class="marca">Engrana</span></div>
+
+    <div class="heroe">
+      <div>
+        <span class="para"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5Z"/></svg>Para dueños de talleres</span>
+        <h1>Su WhatsApp contesta a los clientes del taller <span class="luna">mientras usted duerme</span></h1>
+        <p class="bajada">Engrana les informa a sus clientes por WhatsApp el estado de su <span data-veh>vehículo</span> de forma automática, así ya no necesitan llamarle. Las cotizaciones se autorizan con un botón y cada orden queda guardada en el sistema.</p>
+        <div class="accion">
+          <a class="boton js-wa" href="https://wa.me/50245931566?text=Hola%2C%20tengo%20un%20taller">
+            <svg aria-hidden="true"><use href="#wa"/></svg>Quiero probarlo en mi taller</a>
+          <span class="sin-riesgo">Lo usa 30 días sin pagar y sin contrato.</span>
+        </div>
+      </div>
+
+      <figure>
+        <div class="celular" role="img" aria-label="Ejemplo de chat: a las 11:47 de la noche un cliente pregunta si ya está su carro y el WhatsApp del taller le contesta con el estado de la orden.">
+          <div class="pantalla">
+            <div class="estado-cel"><span>11:47 p. m.</span><span>●●● 4G</span></div>
+            <div class="chat-cab">
+              <span class="avatar"><svg aria-hidden="true"><use href="#engrana"/></svg></span>
+              <span><b>Taller Demo</b><small>en línea</small></span>
+            </div>
+            <div class="chat" aria-hidden="true">
+              <span class="dia">Hoy</span>
+              <div class="msj cliente aparece">Buenas noches, ya está mi <span data-veh>carro</span>?<time>11:47 p. m.</time></div>
+              <div class="escribiendo"><i></i><i></i><i></i></div>
+              <div class="msj bot aparece"><b>Orden 2601</b> · <span data-modelo>Toyota Hilux (P-123ABC)</span><br>Estado: <b>Reparado</b><br>✅ ¡Ya está listo! Puede pasar a recogerlo mañana a partir de las 8:00.<time>11:47 p. m.</time></div>
+              <div class="msj cliente aparece">Gracias, mañana paso<time>11:48 p. m.</time></div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="nota-ejemplo">Ejemplo con datos de muestra. Así responde el bot de Engrana.</figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="problema" aria-labelledby="t-problema">
+    <div class="envoltura">
+      <h2 id="t-problema">Si usted contesta el teléfono del taller, esto ya lo vivió</h2>
+      <ul class="dolores">
+        <li>
+          <span class="dolor-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span>
+          <div><h3>Cada llamada lo saca de lo que está haciendo</h3><p>Está cobrando, recibiendo un vehículo o armando una cotización y suena el teléfono. Es un cliente que pregunta si ya está su <span data-veh>carro</span>. Busca la orden, le contesta y al rato suena otra vez, con la misma pregunta.</p></div>
+        </li>
+                <li>
+          <span class="dolor-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></span>
+          <div><h3>Cierra el taller pero el teléfono sigue sonando</h3><p>Los clientes que no llamaron en el día preguntan de noche o el domingo. Si no contesta, se molestan. Si contesta, no descansa.</p></div>
+        </li>
+        <li>
+          <span class="dolor-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m17 8 5 5M22 8l-5 5"/></svg></span>
+          <div><h3>Si falta quien contesta, nadie sabe en qué va cada <span data-veh>carro</span></h3><p>Todo lo sabe una sola persona. El día que no llega, los clientes llaman y en el taller nadie les sabe decir cómo va su <span data-veh>carro</span>.</p></div>
+        </li>
+      </ul>
+      <p class="origen">Engrana nació dentro de un taller en Guatemala, para dejar de contestar estas mismas llamadas.</p>
+
+      <div class="compara" role="table" aria-label="Hoy contra con Engrana">
+        <div class="hoy cab" role="columnheader">Hoy</div><div class="con cab" role="columnheader">Con Engrana</div>
+        <div class="hoy" role="cell">El cliente llama y usted contesta</div><div class="con" role="cell">El cliente escribe y su WhatsApp contesta</div>
+        <div class="hoy" role="cell">La autorización se da de palabra</div><div class="con" role="cell">La autorización queda escrita con un botón</div>
+        <div class="hoy" role="cell">Después de las 6 nadie contesta</div><div class="con" role="cell">Contesta a cualquier hora, también el domingo</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dia-sec" aria-labelledby="t-beneficios">
+    <div class="envoltura">
+      <h2 id="t-beneficios">Nunca más vuelva a contestar la misma pregunta todo el día</h2>
+      <ul class="beneficios">
+        <li>
+          <span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span>
+          <div><h3>Avisos automáticos por WhatsApp</h3><p>El cliente ve el avance sin llamar y usted no deja lo que está haciendo para contestar.</p></div>
+        </li>
+        <li>
+          <span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6"/><path d="m9 15 2 2 4-4"/></svg></span>
+          <div><h3>Cotización que se autoriza por escrito</h3><p>Lo que hoy se autoriza en una llamada y no queda en ningún lado, ahora queda guardado con un botón. Así nadie le discute después lo que se cobró.</p></div>
+        </li>
+        <li>
+          <span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+          <div><h3>Recepción con fotos y dibujo del <span data-veh>vehículo</span></h3><p>Queda constancia de cómo entró, por si alguien reclama un rayón.</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="precio-sec" aria-labelledby="t-precio" id="precio">
+    <div class="envoltura">
+      <div class="precio">
+        <div>
+          <h2 id="t-precio">Cómo poner su WhatsApp a contestarle a los clientes del taller de día y de noche</h2>
+        </div>
+        <div class="plan">
+          <span class="plan-nombre">Plan Pro</span>
+          <span class="regular">Precio regular <s>Q1,497</s></span>
+          <span class="monto">Q497 <small>al mes</small></span>
+          <span class="lanzamiento">Precio de lanzamiento</span>
+          <span class="por-dia">Menos de Q17 al día. Es menos de lo que gana en un día una persona que contesta el teléfono.</span>
+        </div>
+        <ol class="pasos">
+          <li><span><strong>Nos escribe por WhatsApp</strong> y nos cuenta de su taller.</span></li>
+          <li><span><strong>Se lo dejamos configurado</strong> con los datos de su taller.</span></li>
+          <li><span><strong>Lo usa 30 días sin pagar y sin contrato.</strong> Si no le sirve, lo deja.</span></li>
+        </ol>
+        <div class="accion accion-precio">
+          <a class="boton js-wa" href="https://wa.me/50245931566?text=Hola%2C%20tengo%20un%20taller">
+            <svg aria-hidden="true"><use href="#wa"/></svg>Quiero probarlo en mi taller</a>
+          <p class="escasez"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><strong>Recibimos 3 talleres nuevos por mes.</strong> Si este mes ya se llenaron, lo dejamos apartado para el siguiente.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-sec" aria-labelledby="t-faq">
+    <div class="envoltura">
+      <h2 id="t-faq">Preguntas frecuentes</h2>
+      <div class="faq">
+        <details><summary>Mis clientes casi no escriben, mejor llaman</summary><p>Pero sí usan WhatsApp todos los días. Cuando el taller les contesta al momento por ahí, dejan de llamar.</p></details>
+        <details><summary>¿Tengo que cambiar mi número de WhatsApp?</summary><p>Le recomendamos usar WhatsApp Business, para atender mejor a sus clientes. Si quiere conservar su número, también se puede. La inteligencia artificial distingue si el mensaje es una venta, una cotización o una consulta del taller.</p></details>
+        <details><summary>¿Qué pasa después de los 30 días?</summary><p>Si le sirvió, sigue con el Plan Pro al precio de lanzamiento de Q497 al mes. Si no, lo deja y no paga nada.</p></details>
+        <details><summary>¿Y si algo falla?</summary><p>Sus órdenes se respaldan solas cada semana, así no pierde la información del taller.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="envoltura pie">
+    <span>Engrana · Sistema de órdenes con WhatsApp para talleres · Guatemala</span>
+    <nav aria-label="Legal"><a href="https://sistemasengrana.com/privacidad.html">Privacidad</a> · <a href="https://sistemasengrana.com/terminos.html">Términos</a> · <a href="https://sistemasengrana.com/cookies.html">Cookies</a></nav>
+  </div>
+</footer>
+
+<div class="fijo" id="fijo">
+  <a class="boton js-wa" href="https://wa.me/50245931566?text=Hola%2C%20tengo%20un%20taller">
+    <svg aria-hidden="true"><use href="#wa"/></svg>Quiero probarlo en mi taller</a>
+</div>
+
+<script>
+(function () {
+  // ?tipo=carros | motos: ajusta las palabras y el mensaje que llega al WhatsApp
+  var NUMERO = '50245931566';
+  var tipo = (new URLSearchParams(location.search).get('tipo') || '').toLowerCase();
+  var esMoto = tipo === 'motos';
+  var texto = tipo === 'carros' ? 'Hola, tengo un taller de carros' : esMoto ? 'Hola, tengo un taller de motos' : 'Hola, tengo un taller';
+  var url = 'https://wa.me/' + NUMERO + '?text=' + encodeURIComponent(texto);
+  document.querySelectorAll('.js-wa').forEach(function (a) {
+    a.href = url;
+    a.addEventListener('click', function () { if (typeof fbq === 'function') fbq('track', 'Contact'); });
+  });
+  if (esMoto) {
+    document.querySelectorAll('[data-veh]').forEach(function (s) { s.textContent = s.textContent === 'carro' ? 'moto' : 'vehículo'; });
+    document.querySelectorAll('[data-modelo]').forEach(function (s) { s.textContent = 'Honda XR150 (M-456DEF)'; });
+  }
+
+  // Chat: aparece una sola vez (el cliente pregunta, el bot escribe y contesta)
+  var piezas = document.querySelectorAll('.chat .aparece');
+  var puntos = document.querySelector('.escribiendo');
+  var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function verTodo() { piezas.forEach(function (p) { p.classList.add('ver'); }); }
+  if (quieto) { verTodo(); }
+  else {
+    setTimeout(function () { piezas[0].classList.add('ver'); }, 400);
+    setTimeout(function () { puntos.classList.add('ver'); }, 1100);
+    setTimeout(function () { puntos.classList.remove('ver'); piezas[1].classList.add('ver'); }, 2400);
+    setTimeout(function () { piezas[2].classList.add('ver'); }, 3600);
+  }
+
+  // Botón fijo en celular: aparece cuando el botón principal sale de la vista
+  var fijo = document.getElementById('fijo');
+  var principal = document.querySelector('.heroe .boton');
+  var precio = document.getElementById('precio');
+  if ('IntersectionObserver' in window) {
+    var visibles = new Set();
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.isIntersecting ? visibles.add(e.target) : visibles.delete(e.target); });
+      fijo.classList.toggle('ver', visibles.size === 0);
+    });
+    io.observe(principal); io.observe(precio);
+  }
+})();
+</script>
+</body>
+</html>
