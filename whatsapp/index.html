@@ -194,7 +194,7 @@ fbq('init','3377564299101094');fbq('track','PageView');
       </div>
 
       <figure>
-        <div class="celular" role="img" aria-label="Ejemplo de chat: a las 11:47 de la noche un cliente pregunta si ya está su carro y el WhatsApp del taller le contesta con el estado de la orden.">
+        <div class="celular" role="img" aria-label="Ejemplo de chat: a las 11:47 de la noche un cliente pregunta si ya está su vehículo y el WhatsApp del taller le contesta con el estado de la orden.">
           <div class="pantalla">
             <div class="estado-cel"><span>11:47 p. m.</span><span>●●● 4G</span></div>
             <div class="chat-cab">
@@ -203,7 +203,7 @@ fbq('init','3377564299101094');fbq('track','PageView');
             </div>
             <div class="chat" aria-hidden="true">
               <span class="dia">Hoy</span>
-              <div class="msj cliente aparece">Buenas noches, ya está mi <span data-veh>carro</span>?<time>11:47 p. m.</time></div>
+              <div class="msj cliente aparece">Buenas noches, ya está mi <span data-veh>vehículo</span>?<time>11:47 p. m.</time></div>
               <div class="escribiendo"><i></i><i></i><i></i></div>
               <div class="msj bot aparece"><b>Orden 2601</b> · <span data-modelo>Toyota Hilux (P-123ABC)</span><br>Estado: <b>Reparado</b><br>✅ ¡Ya está listo! Puede pasar a recogerlo mañana a partir de las 8:00.<time>11:47 p. m.</time></div>
               <div class="msj cliente aparece">Gracias, mañana paso<time>11:48 p. m.</time></div>
@@ -223,7 +223,7 @@ fbq('init','3377564299101094');fbq('track','PageView');
       <ul class="dolores">
         <li>
           <span class="dolor-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span>
-          <div><h3>Cada llamada lo saca de lo que está haciendo</h3><p>Está cobrando, recibiendo un vehículo o armando una cotización y suena el teléfono. Es un cliente que pregunta si ya está su <span data-veh>carro</span>. Busca la orden, le contesta y al rato suena otra vez, con la misma pregunta.</p></div>
+          <div><h3>Cada llamada lo saca de lo que está haciendo</h3><p>Está cobrando, recibiendo un vehículo o armando una cotización y suena el teléfono. Es un cliente que pregunta si ya está su <span data-veh>vehículo</span>. Busca la orden, le contesta y al rato suena otra vez, con la misma pregunta.</p></div>
         </li>
                 <li>
           <span class="dolor-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></span>
@@ -231,7 +231,7 @@ fbq('init','3377564299101094');fbq('track','PageView');
         </li>
         <li>
           <span class="dolor-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m17 8 5 5M22 8l-5 5"/></svg></span>
-          <div><h3>Si falta quien contesta, nadie sabe en qué va cada <span data-veh>carro</span></h3><p>Todo lo sabe una sola persona. El día que no llega, los clientes llaman y en el taller nadie les sabe decir cómo va su <span data-veh>carro</span>.</p></div>
+          <div><h3>Si falta quien contesta, nadie sabe en qué va cada <span data-veh>vehículo</span></h3><p>Todo lo sabe una sola persona. El día que no llega, los clientes llaman y en el taller nadie les sabe decir cómo va su <span data-veh>vehículo</span>.</p></div>
         </li>
       </ul>
       <p class="origen">Engrana nació dentro de un taller en Guatemala, para dejar de contestar estas mismas llamadas.</p>
@@ -259,7 +259,7 @@ fbq('init','3377564299101094');fbq('track','PageView');
         </li>
         <li>
           <span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
-          <div><h3>Recepción con fotos y dibujo del <span data-veh>vehículo</span></h3><p>Queda constancia de cómo entró, por si alguien reclama un rayón.</p></div>
+          <div><h3>Recepción con fotos y dibujo del vehículo</h3><p>Queda constancia de cómo entró, por si alguien reclama un rayón.</p></div>
         </li>
       </ul>
     </div>
@@ -323,14 +323,14 @@ fbq('init','3377564299101094');fbq('track','PageView');
   var NUMERO = '50245931566';
   var tipo = (new URLSearchParams(location.search).get('tipo') || '').toLowerCase();
   var esMoto = tipo === 'motos';
-  var texto = tipo === 'carros' ? 'Hola, tengo un taller de carros' : esMoto ? 'Hola, tengo un taller de motos' : 'Hola, tengo un taller';
+  var texto = tipo === 'carros' ? 'Hola, tengo un taller de vehículos' : esMoto ? 'Hola, tengo un taller de motocicletas' : 'Hola, tengo un taller';
   var url = 'https://wa.me/' + NUMERO + '?text=' + encodeURIComponent(texto);
   document.querySelectorAll('.js-wa').forEach(function (a) {
     a.href = url;
     a.addEventListener('click', function () { if (typeof fbq === 'function') fbq('track', 'Contact'); });
   });
   if (esMoto) {
-    document.querySelectorAll('[data-veh]').forEach(function (s) { s.textContent = s.textContent === 'carro' ? 'moto' : 'vehículo'; });
+    document.querySelectorAll('[data-veh]').forEach(function (s) { s.textContent = 'motocicleta'; });
     document.querySelectorAll('[data-modelo]').forEach(function (s) { s.textContent = 'Honda XR150 (M-456DEF)'; });
   }
 
