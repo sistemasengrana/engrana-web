@@ -21,8 +21,8 @@
     if (t === 'moto' || t === 'carro') document.documentElement.setAttribute('data-vehicle', t);
   })();
 </script>
-<title>Engrana · Sistema de órdenes para talleres de carros y motos</title>
-<meta name="description" content="Órdenes con foto y placa, cotizaciones que el cliente autoriza con un toque y un bot con IA que contesta el WhatsApp de tu taller. Para talleres de carros y motos en Guatemala.">
+<title>Engrana · Sistema de órdenes para talleres de vehículos y motocicletas</title>
+<meta name="description" content="Órdenes con foto y placa, cotizaciones que el cliente autoriza con un toque y un bot con inteligencia artificial que contesta el WhatsApp de su taller. Plan Pro con IA para talleres de vehículos y motocicletas en Guatemala.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script src="/js/consent.js"></script>
 <meta name="theme-color" content="#F3F5F9" media="(prefers-color-scheme: light)">
@@ -33,8 +33,8 @@
 <meta property="og:site_name" content="Engrana">
 <meta property="og:locale" content="es_GT">
 <meta property="og:url" content="https://sistemasengrana.com/">
-<meta property="og:title" content="Engrana · Tu taller de carros y motos, en orden">
-<meta property="og:description" content="Órdenes, cotizaciones y un bot con IA que contesta el WhatsApp de tu taller. Agenda tu demo gratis.">
+<meta property="og:title" content="Engrana · Su taller de vehículos y motocicletas, en orden">
+<meta property="og:description" content="Órdenes, cotizaciones y un bot con inteligencia artificial que contesta el WhatsApp de su taller. Agende su demo gratis.">
 <meta property="og:image" content="https://sistemasengrana.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -104,14 +104,14 @@
   <div id="splash">
     <div class="sp" role="status" aria-live="polite">
       <svg aria-hidden="true"><use href="#engrane"/></svg>
-      <b id="sp-titulo">Abriendo tu taller…</b>
+      <b id="sp-titulo">Abriendo su taller…</b>
       <span id="sp-texto">Un momento, por favor.</span>
       <button class="app-btn hidden" id="sp-reintentar" type="button">Reintentar</button>
     </div>
   </div>
   <div id="instalar" class="hidden" role="dialog" aria-label="Instalar la app">
     <img src="/icons/icon-192.png" alt="" width="22" height="22">
-    <span>Instala Engrana en tu celular</span>
+    <span>Instale Engrana en su celular</span>
     <button class="app-btn" id="inst-si" type="button">Instalar</button>
     <button class="x" id="inst-no" type="button" aria-label="Cerrar aviso">×</button>
   </div>
@@ -126,7 +126,7 @@
       <a class="marca" href="/" aria-label="Engrana, inicio"><svg aria-hidden="true"><use href="#engrane"/></svg><span translate="no">Engrana</span></a>
       <nav class="nav__links" aria-label="Secciones">
         <a href="#video">Video</a>
-        <a href="#vehiculos">Carros y motos</a>
+        <a href="#vehiculos">Vehículos y motocicletas</a>
         <a href="#bot">Bot con IA</a>
         <a href="#planes">Planes</a>
       </nav>
@@ -143,8 +143,8 @@
     <section class="hero" aria-labelledby="hero-t">
       <div class="wrap hero__in">
         <div class="hero__copy">
-          <h1 id="hero-t" class="hero__t" data-in>Tu taller de <span class="swap"><span class="swap__w" data-swap>carros</span></span>,<br> en orden.</h1>
-          <p class="hero__sub" data-in>Órdenes con foto y placa, cotizaciones que el cliente autoriza con un toque y un bot con IA que contesta el WhatsApp de tu taller.</p>
+          <h1 id="hero-t" class="hero__t" data-in>Su taller de <span class="swap"><span class="swap__w" data-swap>vehículos</span></span>,<br> en orden.</h1>
+          <p class="hero__sub" data-in>Órdenes con foto y placa, cotizaciones que el cliente autoriza con un toque y un bot con inteligencia artificial que contesta el WhatsApp de su taller.</p>
           <div class="hero__ctas" data-in>
             <a class="btn btn--primary btn--lg halo" href="#agenda">Agendar demo</a>
             <a class="btn btn--ghost btn--lg" href="#video"><i class="ph ph-play-circle" aria-hidden="true"></i>Ver el video</a>
@@ -157,8 +157,8 @@
           <div class="garage__bar">
             <div class="seg" role="group" aria-label="Tipo de vehículo">
               <span class="seg__pill" aria-hidden="true"></span>
-              <button type="button" class="seg__b" data-set="carro" aria-pressed="true"><i class="ph ph-car-profile" aria-hidden="true"></i>Carro</button>
-              <button type="button" class="seg__b" data-set="moto" aria-pressed="false"><i class="ph ph-motorcycle" aria-hidden="true"></i>Moto</button>
+              <button type="button" class="seg__b" data-set="carro" aria-pressed="true"><i class="ph ph-car-profile" aria-hidden="true"></i>Vehículo</button>
+              <button type="button" class="seg__b" data-set="moto" aria-pressed="false"><i class="ph ph-motorcycle" aria-hidden="true"></i>Motocicleta</button>
             </div>
             <p class="garage__hint"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i>Arrastra para girar</p>
           </div>
@@ -172,7 +172,7 @@
               <span class="placa" data-k="placa">P-512KLM</span>
             </div>
             <ol class="ficha__list" data-marks></ol>
-            <p class="ficha__empty" data-marks-empty><i class="ph ph-hand-tap" aria-hidden="true"></i><span>Toca <span data-k="art">el carro</span> donde haya golpes o rayones.</span></p>
+            <p class="ficha__empty" data-marks-empty><i class="ph ph-hand-tap" aria-hidden="true"></i><span>Toque <span data-k="art">el vehículo</span> donde haya golpes o rayones.</span></p>
             <div class="ficha__f" data-marks-foot hidden>
               <span class="golpes" data-golpes>1 golpe</span>
               <button type="button" class="ficha__clear" data-clear>Borrar marcas</button>
@@ -191,10 +191,10 @@
       <div class="wrap video__in">
         <div class="video__copy">
           <h2 id="video-t" class="h2">Míralo funcionando en 90 segundos.</h2>
-          <p class="lead">Del mensaje que nadie contestó a la orden entregada. Toca cualquier parte para saltar ahí.</p>
+          <p class="lead">Del mensaje que nadie contestó a la orden entregada. Toque cualquier parte para saltar ahí.</p>
           <div class="tabs" role="tablist" aria-label="Video de">
-            <button type="button" role="tab" class="tab" data-set="carro" aria-selected="true"><i class="ph ph-car-profile" aria-hidden="true"></i>Carros</button>
-            <button type="button" role="tab" class="tab" data-set="moto" aria-selected="false"><i class="ph ph-motorcycle" aria-hidden="true"></i>Motos</button>
+            <button type="button" role="tab" class="tab" data-set="carro" aria-selected="true"><i class="ph ph-car-profile" aria-hidden="true"></i>Vehículos</button>
+            <button type="button" role="tab" class="tab" data-set="moto" aria-selected="false"><i class="ph ph-motorcycle" aria-hidden="true"></i>Motocicletas</button>
           </div>
         </div>
         <ol class="chapters" data-chapters aria-label="Partes del video"></ol>
@@ -216,13 +216,13 @@
     <section class="sec veh" id="vehiculos" aria-labelledby="veh-t">
       <div class="wrap">
         <div class="sec__head">
-          <h2 id="veh-t" class="h2">Carros y motos, cada uno con su recepción.</h2>
+          <h2 id="veh-t" class="h2">Vehículos y motocicletas, cada uno con su recepción.</h2>
           <p class="lead">Lo que trae, los golpes y la cotización cambian según el vehículo. Pruébalo aquí mismo.</p>
         </div>
 
         <div class="tabs" role="tablist" aria-label="Tipo de vehículo">
-          <button type="button" role="tab" class="tab" data-set="carro" aria-selected="true"><i class="ph ph-car-profile" aria-hidden="true"></i>Carros</button>
-          <button type="button" role="tab" class="tab" data-set="moto" aria-selected="false"><i class="ph ph-motorcycle" aria-hidden="true"></i>Motos</button>
+          <button type="button" role="tab" class="tab" data-set="carro" aria-selected="true"><i class="ph ph-car-profile" aria-hidden="true"></i>Vehículos</button>
+          <button type="button" role="tab" class="tab" data-set="moto" aria-selected="false"><i class="ph ph-motorcycle" aria-hidden="true"></i>Motocicletas</button>
         </div>
 
         <div class="bento">
@@ -265,12 +265,12 @@
     <section class="sec bot" id="bot" aria-labelledby="bot-t">
       <div class="wrap bot__in">
         <div class="bot__copy">
-          <h2 id="bot-t" class="h2">Tu WhatsApp contesta solo, hasta de noche.</h2>
-          <p class="lead">El cliente pregunta por su <span data-k="noun">carro</span> a cualquier hora. El bot busca la orden por placa, número o teléfono y responde con el estado real.</p>
+          <h2 id="bot-t" class="h2">Su WhatsApp contesta solo, hasta de noche.</h2>
+          <p class="lead">El cliente pregunta por su <span data-k="noun">vehículo</span> a cualquier hora. El bot, con inteligencia artificial, busca la orden por placa, número o teléfono y responde con el estado real.</p>
           <ul class="ticks">
             <li><i class="ph-fill ph-check-circle" aria-hidden="true"></i><span><b>Manda la cotización con botones.</b> El cliente toca Autorizar y la orden pasa sola a reparación.</span></li>
-            <li><i class="ph-fill ph-check-circle" aria-hidden="true"></i><span><b>Avisa al recibir, al terminar y al entregar.</b> Con el total a pagar y tu horario.</span></li>
-            <li><i class="ph-fill ph-check-circle" aria-hidden="true"></i><span><b>Sabe cuándo pasarte el chat.</b> Si no está seguro, te avisa en la campanita para que contestes tú.</span></li>
+            <li><i class="ph-fill ph-check-circle" aria-hidden="true"></i><span><b>Avisa al recibir, al terminar y al entregar.</b> Con el total a pagar y su horario.</span></li>
+            <li><i class="ph-fill ph-check-circle" aria-hidden="true"></i><span><b>Sabe cuándo pasarle el chat.</b> Si no está seguro, le avisa en la campanita para que conteste usted.</span></li>
           </ul>
           <div class="sync" aria-live="polite">
             <span class="sync__l">Así se ve en Engrana</span>
@@ -308,7 +308,7 @@
       <ul class="screens__track" data-track>
         <li class="scr">
           <div class="phone"><img data-img="panel" src="/img/sistema/carro-panel.webp" width="600" height="1211" loading="lazy" alt="Panel de control: órdenes activas, ingresos por mes y vehículos urgentes por sacar."></div>
-          <h3 class="h3">Tu taller en tu bolsillo</h3>
+          <h3 class="h3">Su taller en su bolsillo</h3>
           <p>Órdenes activas, ingresos del mes y los vehículos urgentes por sacar.</p>
         </li>
         <li class="scr">
@@ -318,7 +318,7 @@
         </li>
         <li class="scr">
           <div class="phone"><img data-img="galeria" src="/img/sistema/carro-galeria.webp" width="600" height="1211" loading="lazy" alt="Galería con las fotos de cada vehículo y su número de orden."></div>
-          <h3 class="h3">Fotos de cada <span data-k="noun">carro</span></h3>
+          <h3 class="h3">Fotos de cada <span data-k="noun">vehículo</span></h3>
           <p>Con número de orden, para que nadie diga que así no lo trajo.</p>
         </li>
         <li class="scr">
@@ -328,7 +328,7 @@
         </li>
         <li class="scr">
           <div class="phone"><img data-img="bot" src="/img/sistema/carro-bot.webp" width="600" height="1211" loading="lazy" alt="Conversaciones de WhatsApp dentro de Engrana, atendidas por el bot."></div>
-          <h3 class="h3">El bot responde por ti</h3>
+          <h3 class="h3">El bot responde por usted</h3>
           <p>Todas las conversaciones del taller dentro de la app. Tú contestas cuando quieras.</p>
         </li>
       </ul>
@@ -338,31 +338,25 @@
     <section class="sec planes" id="planes" aria-labelledby="planes-t">
       <div class="wrap">
         <div class="sec__head">
-          <h2 id="planes-t" class="h2">Empieza con lo que necesitas.</h2>
-          <p class="lead">Te lo instalamos, lo configuramos con los datos de tu taller y capacitamos a tu equipo.</p>
+          <h2 id="planes-t" class="h2">Un solo plan, con inteligencia artificial.</h2>
+          <p class="lead">Se lo instalamos, lo configuramos con los datos de su taller y capacitamos a su equipo.</p>
         </div>
-        <div class="planes__g">
-          <article class="plan">
-            <h3 class="plan__n">Plan Básico</h3>
-            <p class="plan__p">Todo el control del taller.</p>
+        <div class="planes__g planes__g--uno">
+          <article class="plan plan--pro">
+            <div class="plan__top"><h3 class="plan__n">Plan Pro</h3><span class="badge"><i class="ph ph-sparkle" aria-hidden="true"></i>Con IA</span></div>
+            <p class="plan__reg">Precio regular <s>Q1,497</s></p>
+            <p class="plan__precio"><span class="num">Q497</span><small>al mes</small></p>
+            <p class="plan__lanz">Precio de lanzamiento · 30 días sin pagar y sin contrato</p>
+            <p class="plan__p">Para que su WhatsApp trabaje por usted.</p>
             <ul class="plan__l">
+              <li><i class="ph ph-check" aria-hidden="true"></i><b>Bot de WhatsApp con IA, 24/7</b></li>
               <li><i class="ph ph-check" aria-hidden="true"></i>Órdenes con PIN por perfil</li>
               <li><i class="ph ph-check" aria-hidden="true"></i>Recepción con dibujo de golpes</li>
               <li><i class="ph ph-check" aria-hidden="true"></i>Fotos y galería</li>
-              <li><i class="ph ph-check" aria-hidden="true"></i>Cotizaciones por WhatsApp</li>
-              <li><i class="ph ph-check" aria-hidden="true"></i>Reportes PDF y Excel</li>
-            </ul>
-            <a class="btn btn--ghost btn--block" href="#agenda" data-plan="Básico">Agendar demo</a>
-          </article>
-          <article class="plan plan--pro">
-            <div class="plan__top"><h3 class="plan__n">Plan Pro</h3><span class="badge"><i class="ph ph-sparkle" aria-hidden="true"></i>Con IA</span></div>
-            <p class="plan__p">Para que el WhatsApp trabaje por ti.</p>
-            <ul class="plan__l">
-              <li><i class="ph ph-check" aria-hidden="true"></i><b>Todo lo del Plan Básico</b></li>
-              <li><i class="ph ph-check" aria-hidden="true"></i>Bot de WhatsApp 24/7</li>
               <li><i class="ph ph-check" aria-hidden="true"></i>Cotizaciones con botón Autorizar</li>
               <li><i class="ph ph-check" aria-hidden="true"></i>Avisos automáticos: recibido, listo y entregado</li>
               <li><i class="ph ph-check" aria-hidden="true"></i>Conversaciones del taller en la app</li>
+              <li><i class="ph ph-check" aria-hidden="true"></i>Reportes PDF y Excel</li>
             </ul>
             <a class="btn btn--primary btn--block" href="#agenda" data-plan="Pro">Agendar demo</a>
           </article>
@@ -375,19 +369,19 @@
       <div class="wrap agenda__in">
         <div class="agenda__copy">
           <h2 id="agenda-t" class="h2">Este mes instalamos solo <span class="acc" data-cupos-total>3</span> talleres.</h2>
-          <p class="lead">Agenda tu demo gratis. Te mostramos Engrana con órdenes de ejemplo de <span data-k="plural">carros</span> y vemos cómo trabaja tu taller hoy.</p>
+          <p class="lead">Agende su demo gratis. Le mostramos Engrana con órdenes de ejemplo de <span data-k="plural">vehículos</span> y vemos cómo trabaja su taller hoy.</p>
           <ol class="cupos" data-cupos aria-label="Cupos del mes"></ol>
           <p class="cupos__n" data-cupos-note></p>
-          <a class="wa-link wa" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ico-wa"/></svg>¿Prefieres escribir? Mándanos un WhatsApp</a>
+          <a class="wa-link wa" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ico-wa"/></svg>¿Prefiere escribir? Mándenos un WhatsApp</a>
         </div>
 
         <form class="form" id="agendar" novalidate>
           <div data-form-body>
             <fieldset>
-              <legend class="form__lg">Tu taller</legend>
+              <legend class="form__lg">Su taller</legend>
               <div class="grid2">
                 <div class="field">
-                  <label for="f-nombre">Tu nombre</label>
+                  <label for="f-nombre">Su nombre</label>
                   <input id="f-nombre" name="nombre" autocomplete="name" maxlength="60" required aria-describedby="e-nombre">
                   <p class="field__e" id="e-nombre"></p>
                 </div>
@@ -399,7 +393,7 @@
                 <div class="field">
                   <label for="f-whatsapp">WhatsApp</label>
                   <div class="prefix"><span>+502</span><input id="f-whatsapp" name="whatsapp" inputmode="numeric" autocomplete="tel-national" maxlength="9" required aria-describedby="h-whatsapp e-whatsapp"></div>
-                  <p class="field__h" id="h-whatsapp">8 dígitos. Por aquí te confirmamos.</p>
+                  <p class="field__h" id="h-whatsapp">8 dígitos. Por aquí le confirmamos.</p>
                   <p class="field__e" id="e-whatsapp"></p>
                 </div>
                 <div class="field">
@@ -414,10 +408,10 @@
                   <p class="field__e" id="e-lugar"></p>
                 </div>
                 <div class="field">
-                  <span class="label" id="l-atiende">Tu taller atiende</span>
+                  <span class="label" id="l-atiende">Su taller atiende</span>
                   <div class="rseg" role="radiogroup" aria-labelledby="l-atiende">
-                    <label><input type="radio" name="atiende" value="Carros" checked><span>Carros</span></label>
-                    <label><input type="radio" name="atiende" value="Motos"><span>Motos</span></label>
+                    <label><input type="radio" name="atiende" value="Carros" checked><span>Vehículos</span></label>
+                    <label><input type="radio" name="atiende" value="Motos"><span>Motocicletas</span></label>
                     <label><input type="radio" name="atiende" value="Carros y motos"><span>Los dos</span></label>
                   </div>
                 </div>
@@ -425,7 +419,7 @@
             </fieldset>
 
             <fieldset>
-              <legend class="form__lg">Tu cita</legend>
+              <legend class="form__lg">Su cita</legend>
               <div class="field">
                 <span class="label" id="l-modo">¿Cómo prefieres la demo?</span>
                 <div class="rseg" role="radiogroup" aria-labelledby="l-modo">
@@ -441,7 +435,7 @@
               <div class="field">
                 <span class="label" id="l-hora">Hora <span class="opt">(hora de Guatemala)</span></span>
                 <div class="hours" role="radiogroup" aria-labelledby="l-hora" data-hours></div>
-                <p class="field__h" data-hours-help>Elige un día para ver los horarios libres.</p>
+                <p class="field__h" data-hours-help>Elija un día para ver los horarios libres.</p>
                 <p class="field__e" id="e-hora"></p>
               </div>
               <div class="hp" aria-hidden="true"><label>No llenar <input name="sitio" tabindex="-1" autocomplete="off"></label></div>
@@ -449,12 +443,12 @@
 
             <p class="form__err" data-form-err role="alert" hidden></p>
             <button class="btn btn--primary btn--lg btn--block" type="submit" data-submit><span class="btn__t">Agendar demo</span><span class="spin" aria-hidden="true"></span></button>
-            <p class="form__fine">La cita queda en nuestro Google Calendar y te confirmamos por WhatsApp.</p>
+            <p class="form__fine">La cita queda en nuestro Google Calendar y le confirmamos por WhatsApp.</p>
           </div>
 
           <div class="done" data-done hidden tabindex="-1">
             <i class="ph-fill ph-calendar-check done__i" aria-hidden="true"></i>
-            <h3 class="h3">Listo, tu demo quedó agendada.</h3>
+            <h3 class="h3">Listo, su demo quedó agendada.</h3>
             <p class="lead" data-done-txt></p>
             <div class="done__a">
               <a class="btn btn--ghost" data-gcal target="_blank" rel="noopener"><i class="ph ph-calendar-plus" aria-hidden="true"></i>Agregar a mi calendario</a>
@@ -470,11 +464,11 @@
       <div class="wrap faq__in">
         <h2 id="faq-t" class="h2">Preguntas de otros talleres</h2>
         <div class="faq__l">
-          <details><summary>¿Sirve si mi taller es solo de motos?<i class="ph ph-plus" aria-hidden="true"></i></summary><p>Sí. La recepción tiene su dibujo de moto vista desde arriba y su propia lista: casco, espejos, tarjeta de circulación. Si atiendes los dos, cada orden usa la de su vehículo.</p></details>
+          <details><summary>¿Sirve si mi taller es solo de motocicletas?<i class="ph ph-plus" aria-hidden="true"></i></summary><p>Sí. La recepción tiene su dibujo de motocicleta vista desde arriba y su propia lista: casco, espejos, tarjeta de circulación. Si atiende los dos tipos, cada orden usa la de su vehículo.</p></details>
           <details><summary>¿Necesito comprar una computadora?<i class="ph ph-plus" aria-hidden="true"></i></summary><p>No. Engrana funciona desde la computadora o el celular y se puede instalar como app. Cada técnico entra desde su teléfono con su propio PIN.</p></details>
-          <details><summary>¿El bot usa el WhatsApp de mi taller?<i class="ph ph-plus" aria-hidden="true"></i></summary><p>En el Plan Pro, sí. Contesta con el estado real de cada orden y, cuando no está seguro, te avisa en la campanita para que respondas tú desde la app.</p></details>
+          <details><summary>¿El bot usa el WhatsApp de mi taller?<i class="ph ph-plus" aria-hidden="true"></i></summary><p>En el Plan Pro con IA, sí. La inteligencia artificial contesta con el estado real de cada orden y, cuando no está segura, le avisa en la campanita para que responda usted desde la app.</p></details>
           <details><summary>¿Dónde quedan las fotos y los reportes?<i class="ph ph-plus" aria-hidden="true"></i></summary><p>En Google Drive. Cada orden guarda sus fotos y los reportes por técnico se descargan en PDF y Excel.</p></details>
-          <details><summary>¿Qué pasa en la demo?<i class="ph ph-plus" aria-hidden="true"></i></summary><p>Es gratis. Te mostramos el sistema con órdenes de ejemplo de carros o motos, vemos cómo trabaja tu taller hoy y te damos el precio según tu caso.</p></details>
+          <details><summary>¿Qué pasa en la demo?<i class="ph ph-plus" aria-hidden="true"></i></summary><p>Es gratis. Le mostramos el sistema con órdenes de ejemplo de vehículos o motocicletas y vemos cómo trabaja su taller hoy. El Plan Pro con IA cuesta Q497 al mes y el primer mes no se paga.</p></details>
         </div>
       </div>
     </section>
@@ -578,12 +572,12 @@
       $('sp-reintentar').classList.remove('hidden');
       return;
     }
-    $('sp-titulo').textContent = 'Abriendo tu taller…';
+    $('sp-titulo').textContent = 'Abriendo su taller…';
     $('sp-texto').textContent = 'Un momento, por favor.';
     clearTimeout(espera);
     espera = setTimeout(function () {
       $('sp-titulo').textContent = 'Está tardando más de lo normal';
-      $('sp-texto').textContent = 'Revisa tu señal de internet y vuelve a intentar.';
+      $('sp-texto').textContent = 'Revise su señal de internet y vuelva a intentar.';
       $('sp-reintentar').classList.remove('hidden');
     }, 20000);
     $('marco').dataset.url = url;
