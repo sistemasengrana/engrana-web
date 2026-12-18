@@ -600,13 +600,20 @@ fbq('init','3377564299101094');fbq('track','PageView');
   var etiqueta = tipo === 'carros' ? 'vehiculos' : esMoto ? 'motocicletas' : 'general';
   var nombreEvento = 'ToqueWhatsApp' + (tipo === 'carros' ? 'Vehiculos' : esMoto ? 'Motocicletas' : 'General');
   var url = 'https://wa.me/' + NUMERO + '?text=' + encodeURIComponent(texto);
+  var esperando = false;
   document.querySelectorAll('.js-wa').forEach(function (a) {
     a.href = url;
     // Contact se mantiene igual (la campaña optimiza con él); el evento propio separa los toques por tipo en Events Manager
-    a.addEventListener('click', function () {
+    // Se mandan los eventos y se espera 300 ms antes de abrir WhatsApp, para que no se corte el envío del evento propio
+    a.addEventListener('click', function (e) {
       if (typeof fbq !== 'function') return;
       fbq('track', 'Contact', { content_category: etiqueta });
       fbq('trackCustom', nombreEvento);
+      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      if (esperando) return;
+      esperando = true;
+      setTimeout(function () { esperando = false; location.href = url; }, 300);
     });
   });
   document.querySelectorAll('[data-veh-o]').forEach(function (s) { s.textContent = esMoto ? "motocicleta" : "vehículo"; });
