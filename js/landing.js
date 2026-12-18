@@ -13,14 +13,14 @@ const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) 
 /* Datos de ejemplo: los mismos del video del sistema */
 const DATA = {
   carro: {
-    noun: 'carro', art: 'el carro', plural: 'carros', vehiculo: 'Nissan Sentra 2015', placa: 'P-512KLM',
+    noun: 'vehículo', art: 'el vehículo', plural: 'vehículos', vehiculo: 'Nissan Sentra 2015', placa: 'P-512KLM',
     trae: ['Juego de llaves', 'Tricket', 'Llanta de repuesto', 'Herramienta', 'Radio / estéreo', 'Tapón de gasolina'],
     traeIni: ['Juego de llaves', 'Tricket', 'Llanta de repuesto', 'Radio / estéreo'],
     coti: [['Pastillas de freno delanteras', 350], ['Rectificado de discos', 120], ['Mano de obra', 200]],
     tiempo: ''
   },
   moto: {
-    noun: 'moto', art: 'la moto', plural: 'motos', vehiculo: 'Yamaha FZ 150', placa: 'M-512KLM',
+    noun: 'motocicleta', art: 'la motocicleta', plural: 'motocicletas', vehiculo: 'Yamaha FZ 150', placa: 'M-512KLM',
     trae: ['Juego de llaves', 'Casco', 'Espejos', 'Tapón de gasolina', 'Tarjeta de circulación'],
     traeIni: ['Juego de llaves', 'Casco', 'Espejos', 'Tarjeta de circulación'],
     coti: [['Kit de arrastre (cadena, piñón y corona)', 425], ['Ajuste de frenos', 60], ['Mano de obra', 100]],
@@ -132,7 +132,7 @@ let garage = null;
 onTipo.push((t) => { if (garage) garage.setVehicle(t); else renderMarks(t, golpes[t]); });
 
 /* ================= Video con capítulos ================= */
-const CAPS = [[0, 'Lo que pasa hoy'], [6, 'Entra con tu PIN'], [18, 'Registra en segundos'], [24, 'Marca cada rayón'], [38, 'Aviso automático por WhatsApp'], [44, 'Autoriza con un toque'], [56, 'El bot responde por ti'], [72, 'Fotos y reportes'], [82, 'Cada técnico ve lo suyo']];
+const CAPS = [[0, 'Lo que pasa hoy'], [6, 'Entre con su PIN'], [18, 'Registre en segundos'], [24, 'Marque cada rayón'], [38, 'Aviso automático por WhatsApp'], [44, 'Autorice con un toque'], [56, 'El bot responde por usted'], [72, 'Fotos y reportes'], [82, 'Cada técnico ve lo suyo']];
 const video = $('[data-video]');
 const vSrc = $('[data-video-src]');
 const capsEl = $('[data-chapters]');
@@ -303,13 +303,13 @@ async function playChat() {
     setEstado(sync, 'espera');
     const btns = document.createElement('div');
     btns.className = 'wa__btns';
-    btns.innerHTML = '<button type="button" class="wa__btn" data-ok>✅ Autorizar</button><button type="button" class="wa__btn" data-no>No, gracias</button><p class="wa__hint">Toca Autorizar, como lo haría tu cliente.</p>';
+    btns.innerHTML = '<button type="button" class="wa__btn" data-ok>✅ Autorizar</button><button type="button" class="wa__btn" data-no>No, gracias</button><p class="wa__hint">Toque Autorizar, como lo haría su cliente.</p>';
     coti.after(btns);
     chat.scrollTo({ top: chat.scrollHeight, behavior: reduce ? 'auto' : 'smooth' });
     await new Promise((res) => {
       btns.addEventListener('click', (e) => {
         if (e.target.closest('[data-ok]')) { res(); return; }
-        if (e.target.closest('[data-no]')) btns.querySelector('.wa__hint').textContent = 'En la demo te mostramos qué pasa con esta respuesta.';
+        if (e.target.closest('[data-no]')) btns.querySelector('.wa__hint').textContent = 'En la demo le mostramos qué pasa con esta respuesta.';
       });
     });
     if (run !== chatRun) return;
@@ -364,7 +364,7 @@ let planInteres = '';
   }).join('');
   $('[data-cupos-note]').textContent = libres
     ? `Quedan ${libres} de ${c.total} cupos para ${MESES[now.getMonth()]}.`
-    : `Los cupos de ${MESES[now.getMonth()]} ya se llenaron. Agenda y te apartamos uno para ${MESES[(now.getMonth() + 1) % 12]}.`;
+    : `Los cupos de ${MESES[now.getMonth()]} ya se llenaron. Agende y le apartamos uno para ${MESES[(now.getMonth() + 1) % 12]}.`;
 })();
 
 (function dias() {
@@ -397,7 +397,7 @@ async function cargarHoras(fecha) {
       if (!j.ok) throw new Error(j.error || 'error');
       ocupadas = j.ocupadas || [];
     } catch (e) {
-      aviso = 'No pudimos revisar la agenda en este momento. Elige una hora y te confirmamos por WhatsApp.';
+      aviso = 'No pudimos revisar la agenda en este momento. Elija una hora y le confirmamos por WhatsApp.';
     }
   } else if (!reduce) await wait(250);
   if (req !== slotsReq) return;
@@ -407,7 +407,7 @@ async function cargarHoras(fecha) {
     return `<label class="hour ${off ? 'is-off' : ''}"><input type="radio" name="hora" value="${h}" ${off ? 'disabled' : ''}><span class="num">${h}</span></label>`;
   }).join('');
   const libres = AG.horas.length - ocupadas.length;
-  hoursHelp.textContent = aviso || (libres ? `${libres} horarios libres. Cada demo dura unos ${AG.duracionMin} minutos.` : 'Ese día ya está lleno. Prueba con otro.');
+  hoursHelp.textContent = aviso || (libres ? `${libres} horarios libres. Cada demo dura unos ${AG.duracionMin} minutos.` : 'Ese día ya está lleno. Pruebe con otro.');
 }
 form.addEventListener('change', (e) => {
   if (e.target.name === 'dia') { cargarHoras(e.target.value); setErr('dia', ''); }
@@ -446,13 +446,13 @@ function leer() {
 }
 function validar(d) {
   const e = {};
-  if (d.nombre.length < 2) e.nombre = 'Escribe tu nombre.';
-  if (d.taller.length < 2) e.taller = 'Escribe el nombre de tu taller.';
-  if (!/^[2-7]\d{7}$/.test(d.whatsapp)) e.whatsapp = 'Revisa el número: son 8 dígitos, sin el 502.';
+  if (d.nombre.length < 2) e.nombre = 'Escriba su nombre.';
+  if (d.taller.length < 2) e.taller = 'Escriba el nombre de su taller.';
+  if (!/^[2-7]\d{7}$/.test(d.whatsapp)) e.whatsapp = 'Revise el número: son 8 dígitos, sin el 502.';
   if (d.correo && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.correo)) e.correo = 'Ese correo no parece válido. Puedes dejarlo vacío.';
-  if (d.lugar.length < 3) e.lugar = 'Escribe tu municipio y departamento.';
-  if (!d.fecha) e.dia = 'Elige un día.';
-  if (!d.hora) e.hora = 'Elige una hora.';
+  if (d.lugar.length < 3) e.lugar = 'Escriba su municipio y departamento.';
+  if (!d.fecha) e.dia = 'Elija un día.';
+  if (!d.hora) e.hora = 'Elija una hora.';
   return e;
 }
 function fechaLarga(f) {
@@ -505,11 +505,11 @@ form.addEventListener('submit', async (ev) => {
       const j = await r.json();
       if (!j.ok) {
         if (j.error === 'limite') {
-          setErr('hora', 'Ya tenemos tu solicitud. Te escribimos por WhatsApp para confirmar.');
+          setErr('hora', 'Ya tenemos su solicitud. Le escribimos por WhatsApp para confirmar.');
           return;
         }
         if (j.error === 'ocupado') {
-          setErr('hora', 'Alguien acaba de tomar esa hora. Elige otra.');
+          setErr('hora', 'Alguien acaba de tomar esa hora. Elija otra.');
           cargarHoras(d.fecha);
           return;
         }
@@ -518,7 +518,7 @@ form.addEventListener('submit', async (ev) => {
     }
     exito(d);
   } catch (e) {
-    formErr.innerHTML = `No pudimos guardar la cita. <a href="${linkWhatsApp(d)}" target="_blank" rel="noopener">Mándala por WhatsApp</a> y te la confirmamos.`;
+    formErr.innerHTML = `No pudimos guardar la cita. <a href="${linkWhatsApp(d)}" target="_blank" rel="noopener">Mándela por WhatsApp</a> y se la confirmamos.`;
     formErr.hidden = false;
   } finally {
     btn.classList.remove('is-loading');
@@ -531,11 +531,11 @@ function exito(d) {
   done.hidden = false;
   const cuando = `${fechaLarga(d.fecha)} a las ${d.hora}, por ${d.modalidad.toLowerCase()}.`;
   if (CFG.agendaUrl) {
-    $('[data-done-txt]').textContent = `${cuando} Te escribimos al +502 ${d.whatsapp.slice(0, 4)} ${d.whatsapp.slice(4)} para confirmar.`;
+    $('[data-done-txt]').textContent = `${cuando} Le escribimos al +502 ${d.whatsapp.slice(0, 4)} ${d.whatsapp.slice(4)} para confirmar.`;
   } else {
     // Sin Apps Script la cita no se guarda sola: el WhatsApp es el paso que la aparta
     done.querySelector('h3').textContent = 'Último paso: confírmala por WhatsApp.';
-    $('[data-done-txt]').textContent = `${cuando} Toca el botón verde y se manda el mensaje con tus datos.`;
+    $('[data-done-txt]').textContent = `${cuando} Toque el botón verde y se manda el mensaje con sus datos.`;
   }
   $('[data-gcal]').href = linkCalendario(d);
   $('[data-wa-ok]').href = linkWhatsApp(d);
