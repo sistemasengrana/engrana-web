@@ -433,3 +433,13 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 12px); }
   .is-live .hero [data-in], .msg, .chip, .ficha__list li.is-new { animation: none; }
   .seg__pill, .swap__w, .toast, .video__progress span { transition: none; }
 }
+
+/* Un solo plan (Plan Pro con IA) */
+.planes__g--uno { max-width: 520px; }
+@media (min-width: 760px) { .planes__g--uno { grid-template-columns: 1fr; } }
+.plan__reg { color: var(--sub); font-size: 15px; }
+.plan__reg s { text-decoration-color: #dc2626; text-decoration-thickness: 2px; }
+.plan__precio { display: flex; align-items: baseline; gap: 8px; margin: 0; }
+.plan__precio .num { font-size: clamp(44px, 12vw, 60px); font-weight: 900; letter-spacing: -.03em; line-height: 1; }
+.plan__precio small { font-size: 16px; font-weight: 700; color: var(--sub); }
+.plan__lanz { display: inline-block; justify-self: start; font-size: 13.5px; font-weight: 800; color: #9a3412; background: #ffedd5; padding: 4px 11px; border-radius: 999px; }
