@@ -101,6 +101,30 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,1.2rem + 2.
 .beneficios h3{font-family:var(--cuerpo);font-weight:700;font-size:1.15rem;color:var(--tinta);line-height:1.3}
 .beneficios p{margin-top:.3rem;max-width:58ch}
 
+/* ---------- Tema de noche (de 6 p. m. a 6 a. m., hora del celular; ?tema=noche o ?tema=dia para probar) ---------- */
+html[data-tema="noche"]{--lienzo:#0b1324;--blanco:#111c33;--tinta:#f1f5f9;--texto:#cbd5e1;--suave:#9fb0c6;--borde:#26334f;color-scheme:dark}
+html[data-tema="noche"] ::selection{background:#1d4ed8;color:#fff}
+html[data-tema="noche"] .problema{border-bottom-color:var(--borde)}
+html[data-tema="noche"] .dolor-ico{background:#3b1519}
+html[data-tema="noche"] .dolor-ico svg{stroke:#fca5a5}
+html[data-tema="noche"] .compara .hoy{background:#0e182c;color:#9fb0c6}
+html[data-tema="noche"] .compara .con{background:#12264a;color:#e2e8f0;border-left-color:#1e3a8a}
+html[data-tema="noche"] .compara .con.cab{background:var(--azul-osc);color:#fff;border-left-color:var(--azul-osc)}
+html[data-tema="noche"] .icono{background:#13284f}
+html[data-tema="noche"] .icono svg{stroke:#93c5fd}
+html[data-tema="noche"] .plan-nombre{color:#93c5fd}
+html[data-tema="noche"] .precio{box-shadow:0 24px 48px -28px #000c}
+html[data-tema="noche"] .regular{color:#9fb0c6}
+html[data-tema="noche"] .lanzamiento{background:#4a2410;color:#fed7aa}
+html[data-tema="noche"] .escasez{background:#3a1f0f;border-color:#9a3412;color:#fed7aa}
+html[data-tema="noche"] .escasez strong{color:#ffedd5}
+html[data-tema="noche"] .escasez svg{stroke:#fdba74}
+html[data-tema="noche"] .faq summary::after{border-color:#93c5fd}
+html[data-tema="noche"] .pasos li::before{background:#e2e8f0;color:#0b1324}
+html[data-tema="noche"] .ia{background:#0e1a33;border:1px solid var(--borde)}
+html[data-tema="noche"] .pie a:hover{color:#93c5fd}
+html[data-tema="noche"] footer{border-top-color:var(--borde)}
+
 /* ---------- IA ---------- */
 .ia-sec{padding:0 0 4rem}
 .ia{background:var(--noche);color:#e2e8f0;border-radius:24px;padding:2rem 1.5rem;position:relative;overflow:hidden}
@@ -178,7 +202,7 @@ fbq('init','3377564299101094');fbq('track','PageView');
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=3377564299101094&ev=PageView&noscript=1"></noscript>
 </head>
 <body>
-<script>document.documentElement.className='js'</script>
+<script>document.documentElement.className='js';(function(){var q=new URLSearchParams(location.search).get('tema'),h=new Date().getHours();document.documentElement.setAttribute('data-tema',q==='noche'||q==='dia'?q:(h>=18||h<6?'noche':'dia'))})()</script>
 
 <!-- Ícono de Engrana (engranaje con burbuja), del archivo 5-Marca/logo -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
