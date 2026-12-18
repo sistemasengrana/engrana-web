@@ -8,7 +8,8 @@
 <meta name="theme-color" content="#0b1324">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Poppins:wght@700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Poppins:wght@700;800&display=swap"></noscript>
 <style>
 /* Dirección: "El taller de noche". El cielo y el techo de dientes de sierra del taller abren la página;
    el resto se arma como una orden de trabajo (hoja punteada, sello, talón con cupos). */
@@ -34,8 +35,7 @@ a{color:inherit}
 .noche{background:radial-gradient(90% 60% at 88% 4%,#22325a 0%,transparent 60%),linear-gradient(180deg,#0a1122 0%,var(--noche) 55%,#0d1830 100%);color:#e2e8f0;position:relative;overflow:hidden;isolation:isolate}
 .noche::before,.noche::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
 .noche::before{background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff9 50%,transparent 51%),radial-gradient(1px 1px at 72% 12%,#fff7 50%,transparent 51%),radial-gradient(1.4px 1.4px at 40% 6%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 90% 34%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 22% 40%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 58% 28%,#fff6 50%,transparent 51%)}
-.noche::after{background-image:radial-gradient(1.3px 1.3px at 32% 14%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 82% 22%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 6% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 64% 8%,#fff 50%,transparent 51%);opacity:.2;animation:titila 3.6s ease-in-out infinite alternate}
-@keyframes titila{to{opacity:.85}}
+.noche::after{background-image:radial-gradient(1.3px 1.3px at 32% 14%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 82% 22%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 6% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 64% 8%,#fff 50%,transparent 51%);opacity:.45}
 .luna-cielo{position:absolute;top:-28px;right:-36px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle at 38% 38%,#fff7d6 0%,#fde68a 38%,#fde68a00 70%);opacity:.18;filter:blur(2px);pointer-events:none;z-index:-1}
 .barra{display:flex;align-items:center;gap:.6rem;padding:1.1rem 0}
 .barra svg{width:34px;height:34px;filter:drop-shadow(0 4px 12px #2563eb66)}
@@ -48,9 +48,6 @@ h1 .luna{color:var(--amarilla);text-shadow:0 0 28px #fde68a40}
 .bajada{font-size:1.15rem;color:var(--luna);margin-top:1.15rem;max-width:34rem}
 .accion{margin-top:1.8rem;display:grid;gap:.8rem;justify-items:stretch}
 .boton{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:58px;padding:.95rem 1.5rem;border-radius:16px;background:linear-gradient(180deg,#199245 0%,var(--verde) 100%);color:#fff;font-family:var(--cuerpo);font-weight:800;font-size:1.1rem;letter-spacing:.005em;text-decoration:none;box-shadow:inset 0 1px 0 #ffffff40,0 12px 28px -12px #15803dd9,0 2px 4px #0003;transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .2s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.boton::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,transparent 30%,#ffffff38 50%,transparent 70%);transform:translateX(-120%)}
-.boton.brilla::after{animation:barrido 3.8s var(--ease) 1.6s infinite}
-@keyframes barrido{0%{transform:translateX(-120%)}35%,100%{transform:translateX(120%)}}
 .boton:hover{background:linear-gradient(180deg,var(--verde) 0%,var(--verde-osc) 100%);transform:translateY(-2px);box-shadow:inset 0 1px 0 #ffffff40,0 18px 32px -14px #15803dee,0 2px 4px #0003}
 .boton:active{transform:translateY(0) scale(.97);transition-duration:.08s}
 .boton svg{width:24px;height:24px;flex:none}
@@ -90,22 +87,8 @@ h1 .luna{color:var(--amarilla);text-shadow:0 0 28px #fde68a40}
 
 /* Horizonte: taller con techo de dientes de sierra, cerrado de noche */
 .horizonte{display:block;width:100%;height:78px;margin-top:-.5rem;position:relative}
-.ventana{animation:ventana 4s ease-in-out infinite alternate}
-@keyframes ventana{to{opacity:.55}}
 
-/* Entrada de la portada (una sola secuencia) */
-.js .entra{animation:sube .8s var(--ease) backwards;animation-delay:var(--d,0s)}
-@keyframes sube{from{opacity:0;transform:translateY(18px)}}
-.js .flota{animation:sube-cel 1s var(--ease) .25s backwards}
-@keyframes sube-cel{from{opacity:0;transform:translateY(48px) rotate(3deg) scale(.96)}}
-.celular{animation:flotar 7s ease-in-out 1.4s infinite alternate}
-@keyframes flotar{to{transform:translateY(-8px) rotate(-.6deg)}}
 
-/* Aparición al hacer scroll */
-.js [data-rv]{opacity:0;transform:translateY(22px);transition:opacity .5s ease-out,transform .75s var(--ease);transition-delay:var(--d,0s)}
-.js [data-rv="izq"]{transform:translateX(-18px)}
-.js [data-rv="zoom"]{transform:translateY(16px) scale(.97)}
-.js [data-rv].en{opacity:1;transform:none}
 
 /* ---------- Problema ---------- */
 h2{font-family:var(--display);font-weight:800;font-size:clamp(1.75rem,1.2rem + 2.5vw,2.75rem);line-height:1.1;letter-spacing:-.03em;color:var(--tinta);text-wrap:balance;max-width:22ch}
@@ -113,17 +96,11 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(1.75rem,1.2rem + 2
 .dolores{list-style:none;padding:0;margin-top:2.2rem;display:grid;gap:.9rem;counter-reset:d}
 .dolores li{position:relative;padding:1.35rem 1.2rem 1.35rem 1.1rem;border:1px solid var(--borde);border-radius:20px;display:grid;grid-template-columns:44px 1fr;gap:1rem;background:linear-gradient(180deg,var(--blanco),#fafbfd)}
 .dolor-ico{position:relative;width:44px;height:44px;border-radius:14px;background:#fee2e2;display:grid;place-items:center}
-.dolor-ico::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid #f87171;opacity:0}
-.dolores li.en .dolor-ico::after{animation:onda 1.6s var(--ease) .35s 2}
-@keyframes onda{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.6)}}
-.dolores li.en .dolor-ico svg{animation:timbre .7s ease-in-out .3s 2}
-@keyframes timbre{0%,100%{transform:none}15%,45%,75%{transform:rotate(-14deg)}30%,60%,90%{transform:rotate(14deg)}}
 .dolor-ico svg{width:22px;height:22px;stroke:#b91c1c;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .dolores h3{font-family:var(--display);font-weight:700;font-size:1.18rem;line-height:1.3;color:var(--tinta);letter-spacing:-.015em;text-wrap:balance}
 .dolores p{margin-top:.45rem;max-width:60ch}
 .origen{display:flex;gap:1rem;align-items:center;margin-top:2.4rem;font-family:var(--display);font-size:clamp(1.1rem,1rem + .6vw,1.35rem);line-height:1.4;letter-spacing:-.01em;color:var(--tinta);font-weight:600;max-width:46ch;text-wrap:pretty}
-.origen svg{width:46px;height:46px;flex:none;animation:girar 24s linear infinite}
-@keyframes girar{to{transform:rotate(360deg)}}
+.origen svg{width:46px;height:46px;flex:none}
 
 /* Comparación */
 .compara{margin-top:2.6rem;border-radius:22px;overflow:hidden;border:1px solid var(--borde);display:grid;grid-template-columns:1fr 1fr;box-shadow:0 24px 50px -34px #0f172a59}
@@ -189,10 +166,9 @@ html[data-tema="noche"] footer{border-top-color:var(--borde)}
 /* ---------- IA ---------- */
 .ia-sec{padding:0 0 4.25rem}
 .ia{background:radial-gradient(80% 90% at 100% 0%,#1e3a8a 0%,transparent 60%),var(--noche);color:#e2e8f0;border-radius:28px;padding:2.2rem 1.4rem;position:relative;overflow:hidden;isolation:isolate;box-shadow:0 30px 60px -30px #0b1324b3}
-.ia-engranaje{position:absolute;right:-70px;bottom:-80px;width:260px;height:260px;opacity:.12;z-index:-1;animation:girar 60s linear infinite}
+.ia-engranaje{position:absolute;right:-70px;bottom:-80px;width:260px;height:260px;opacity:.12;z-index:-1}
 .ia .etiqueta{display:inline-flex;align-items:center;gap:.45rem;font-weight:700;font-size:.9rem;color:var(--amarilla);background:#ffffff10;border:1px solid #ffffff26;padding:.35rem .8rem;border-radius:999px}
-.ia .etiqueta svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:chispa 2.4s ease-in-out infinite}
-@keyframes chispa{50%{transform:scale(1.2) rotate(12deg)}}
+.ia .etiqueta svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ia h2{color:#fff;margin-top:1rem;max-width:20ch}
 .ia ul{list-style:none;padding:0;margin-top:1.8rem;display:grid;gap:1.15rem}
 .ia li{display:grid;grid-template-columns:32px 1fr;gap:.85rem;color:var(--luna);padding-top:1.1rem;border-top:1px solid #ffffff14}
@@ -200,50 +176,92 @@ html[data-tema="noche"] footer{border-top-color:var(--borde)}
 .ia li strong{color:#fff}
 @media (min-width:860px){.ia{padding:3.25rem}.ia ul{grid-template-columns:repeat(3,1fr);gap:2rem}}
 
-/* ---------- Bonos: regalos en mockup ---------- */
-.bonos-sec{padding:0 0 3.25rem}
-.bonos-cab{text-align:left;margin-bottom:1.4rem}
+/* ---------- Bonos: vitrina de pantallas (monitor, tableta y celular), sin imágenes ni animación ---------- */
+.bonos-sec{padding:0 0 3.5rem}
+.vitrina-caja{position:relative;overflow:hidden;border-radius:28px;padding:1.75rem 1.15rem 1.5rem;display:grid;gap:1.6rem;background:radial-gradient(70% 55% at 92% 8%,#bfdbfe 0%,transparent 70%),radial-gradient(60% 50% at 0% 100%,#fde68a59 0%,transparent 70%),linear-gradient(160deg,#f3f7ff,#e5ecfa);border:1px solid #d6e2f7}
 .bonos-cab .eyebrow{display:inline-flex;align-items:center;gap:.45rem;font:800 .78rem/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--ambar-osc)}
 .bonos-cab .eyebrow svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.bonos-cab h2{margin-top:.5rem;font-size:clamp(1.6rem,1.2rem + 1.8vw,2.3rem)}
-.regalos{list-style:none;padding:0;margin:0;display:grid;gap:1rem}
-.regalo{position:relative;background:var(--blanco);border:1px solid var(--borde);border-radius:22px;padding:1rem 1rem 1.15rem;display:grid;gap:1rem;box-shadow:0 1px 0 #0f172a08,0 22px 40px -32px #0f172a66}
-.regalo::before{content:"Regalo";position:absolute;top:-11px;left:1rem;background:var(--ambar-fondo);color:var(--ambar-osc);border:1px dashed #fdba74;font:800 .68rem/1 var(--display);letter-spacing:.08em;text-transform:uppercase;padding:.35rem .55rem;border-radius:6px}
-.maqueta{position:relative;height:132px;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#0f1a33,#0b1324);display:grid;place-items:center}
-.regalo h3{font-size:1.1rem;line-height:1.25;margin:0;color:var(--tinta);display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .6rem}
-.regalo p{margin:.3rem 0 0;font-size:.97rem;color:var(--texto)}
-.gratis{font:800 .7rem/1 var(--display);letter-spacing:.05em;text-transform:uppercase;color:var(--verde);background:#22c55e1a;border:1px solid #22c55e59;padding:.3rem .5rem;border-radius:999px}
-/* 1: aviso de actualización */
-.aviso{width:84%;display:grid;grid-template-columns:34px 1fr;gap:.6rem;align-items:center;background:#ffffffeb;border-radius:14px;padding:.6rem .7rem;box-shadow:0 12px 24px -10px #0008;transform:translateY(-140%);opacity:0}
-.regalo.en .aviso{animation:baja .7s var(--ease) .35s forwards}
-@keyframes baja{to{transform:none;opacity:1}}
-.mini-logo{width:34px;height:34px;border-radius:9px;background:var(--azul);display:grid;place-items:center}
-.mini-logo svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round}
-.aviso b{display:block;font:800 .78rem/1.2 var(--display);color:#0f172a}
-.aviso span{font-size:.76rem;color:#475569;line-height:1.3}
-.reloj-hora{position:absolute;top:.55rem;left:0;right:0;text-align:center;font:700 .7rem var(--display);color:#94a3b8}
-/* 2: chat de soporte */
-.chat-sop{width:84%;display:grid;gap:.45rem}
-.chat-sop i{font-style:normal;max-width:80%;font-size:.78rem;line-height:1.35;padding:.45rem .65rem;border-radius:12px;opacity:0;transform:translateY(8px)}
-.chat-sop .yo{justify-self:end;background:#1f2c44;color:#e2e8f0;border-bottom-right-radius:4px}
-.chat-sop .eng{justify-self:start;background:#14532d;color:#dcfce7;border-bottom-left-radius:4px}
-.regalo.en .chat-sop i{animation:sube .45s var(--ease) forwards}
-.regalo.en .chat-sop i:nth-child(2){animation-delay:.7s}
-.regalo.en .chat-sop i:nth-child(1){animation-delay:.3s}
-@keyframes sube{to{opacity:1;transform:none}}
-/* 3: app instalada en la pantalla de inicio */
-.inicio{display:grid;grid-template-columns:repeat(4,30px);gap:.7rem .9rem}
-.inicio u{width:30px;height:30px;border-radius:8px;background:#ffffff14}
-.inicio .app{position:relative;background:var(--azul);display:grid;place-items:center;box-shadow:0 0 0 0 #60a5fa;transform:scale(0)}
-.inicio .app svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
-.regalo.en .inicio .app{animation:pon .55s var(--rebote) .5s forwards,halo 2.4s ease-out 1.2s 2}
-@keyframes pon{to{transform:scale(1)}}
-@keyframes halo{0%{box-shadow:0 0 0 0 #60a5fa99}100%{box-shadow:0 0 0 12px #60a5fa00}}
-.inicio .app em{position:absolute;top:34px;left:50%;transform:translateX(-50%);font:700 .6rem var(--display);color:#cbd5e1;font-style:normal;white-space:nowrap}
-html[data-tema="noche"] .regalo::before{background:#2a1a08;border-color:#9a5a1a;color:#fdba74}
+.bonos-cab h2{margin-top:.55rem;font-size:clamp(1.75rem,1.2rem + 2.2vw,2.6rem);max-width:16ch}
+
+/* Composición: todo se mide contra el ancho de la vitrina (cqw) */
+.vitrina{position:relative;container-type:inline-size;aspect-ratio:1/.84;margin-inline:-.2rem}
+.disp{position:absolute;margin:0}
+.marco{background:#0b1324;box-shadow:0 0 0 1px #ffffff14 inset,0 4cqw 7cqw -3.5cqw #0b132499}
+.pant{position:relative;overflow:hidden}
+.num{position:absolute;z-index:2;top:-2.4cqw;left:-2.4cqw;width:7.4cqw;height:7.4cqw;min-width:24px;min-height:24px;border-radius:50%;display:grid;place-items:center;background:var(--ambar);color:#fff;font:800 clamp(.72rem,3.2cqw,1rem)/1 var(--display);box-shadow:0 0 0 3px #fff,0 6px 14px -6px #c2410c}
+
+/* 1 · Monitor: panel con aviso de mejora */
+.monitor{left:0;top:0;width:88%}
+.monitor .marco{border-radius:2.4cqw;padding:1.5cqw}
+.monitor .pant{aspect-ratio:16/10;border-radius:1.1cqw;background:#f8fafc;display:grid;grid-template-columns:21% 1fr}
+.cuello{width:16%;height:5.5cqw;margin-inline:auto;background:linear-gradient(90deg,#94a3b8,#cbd5e1 50%,#94a3b8)}
+.pata{width:34%;height:1.4cqw;margin-inline:auto;border-radius:1cqw 1cqw .4cqw .4cqw;background:linear-gradient(#cbd5e1,#94a3b8)}
+.m-lado{background:#0f172a;padding:2.2cqw 1.6cqw;display:grid;align-content:start;gap:1.6cqw}
+.m-lado svg{width:5.4cqw;height:5.4cqw}
+.m-lado i{display:block;height:1.2cqw;border-radius:1cqw;background:#ffffff26}
+.m-lado i:nth-of-type(1){background:#2563eb;width:90%}
+.m-cuerpo{padding:2.4cqw 2.6cqw;display:grid;align-content:start;gap:1.7cqw;font-family:var(--cuerpo);color:#0f172a}
+.m-titulo{font:800 2.7cqw/1.1 var(--display);letter-spacing:-.02em}
+.m-aviso{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1.4cqw;padding:1.5cqw 1.8cqw;border-radius:1.4cqw;background:#ecfdf5;border:1px solid #86efac}
+.m-aviso .ok{width:3.8cqw;height:3.8cqw;border-radius:50%;background:#16a34a;display:grid;place-items:center}
+.m-aviso .ok svg{width:2.4cqw;height:2.4cqw;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.m-aviso b{display:block;font:800 2.05cqw/1.2 var(--display);color:#14532d}
+.m-aviso small{display:block;font-size:1.7cqw;line-height:1.25;color:#166534}
+.m-aviso em{font:800 1.5cqw/1 var(--display);font-style:normal;text-transform:uppercase;letter-spacing:.05em;color:#15803d;background:#fff;border:1px solid #86efac;padding:.8cqw 1.1cqw;border-radius:5cqw}
+.m-fila{display:grid;grid-template-columns:1fr auto;align-items:center;gap:1.2cqw;padding:1.25cqw 1.6cqw;border-radius:1.2cqw;background:#fff;box-shadow:0 0 0 1px #e2e8f0}
+.m-fila span{display:grid;gap:.7cqw}
+.m-fila i{display:block;height:1.1cqw;border-radius:1cqw;background:#e2e8f0}
+.m-fila i:first-child{width:70%;background:#cbd5e1}
+.m-fila i:last-child{width:45%}
+.m-fila em{font:800 1.45cqw/1 var(--display);font-style:normal;padding:.75cqw 1.1cqw;border-radius:5cqw;background:#dbeafe;color:#1d4ed8}
+.m-fila em.listo{background:#dcfce7;color:#15803d}
+
+/* 2 · Tableta: chat de soporte */
+.tableta{right:0;bottom:0;width:43%}
+.tableta .marco{border-radius:3.4cqw;padding:1.5cqw}
+.tableta .pant{aspect-ratio:3/4;border-radius:2.2cqw;background:var(--wa-fondo);display:grid;grid-template-rows:auto 1fr}
+.t-cab{display:flex;align-items:center;gap:1.4cqw;padding:2cqw 2.2cqw;background:#ffffff0a;border-bottom:1px solid #ffffff14}
+.t-cab .av{width:5.2cqw;height:5.2cqw;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.t-cab .av svg{width:3.6cqw;height:3.6cqw}
+.t-cab b{display:block;font:800 2.1cqw/1.15 var(--display);color:#fff}
+.t-cab small{display:block;font-size:1.6cqw;color:#86efac}
+.t-chat{display:flex;flex-direction:column;justify-content:flex-end;gap:1.5cqw;padding:2.2cqw;background-image:radial-gradient(#ffffff08 1px,transparent 1.2px);background-size:2.8cqw 2.8cqw}
+.t-chat i{font-style:normal;max-width:86%;font-size:2.05cqw;line-height:1.35;padding:1.4cqw 1.8cqw;border-radius:2cqw;color:#f1f5f9}
+.t-chat .yo{align-self:flex-start;background:var(--wa-cliente);border-top-left-radius:.6cqw}
+.t-chat .eng{align-self:flex-end;background:linear-gradient(180deg,#166534,var(--wa-bot));border-top-right-radius:.6cqw}
+
+/* 3 · Celular: Engrana instalada en la pantalla de inicio */
+.celu{left:29%;bottom:0;width:25%;z-index:1}
+.celu .marco{border-radius:4.4cqw;padding:1.2cqw}
+.celu .pant{aspect-ratio:9/18.5;border-radius:3.4cqw;background:radial-gradient(90% 60% at 80% 0%,#3b82f6 0%,transparent 70%),linear-gradient(170deg,#1e3a8a,#0b1324 75%);display:grid;grid-template-rows:auto 1fr auto;padding:2.2cqw 1.9cqw 2cqw}
+.c-hora{text-align:center;font:800 1.9cqw/1 var(--display);color:#e2e8f0}
+.c-apps{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4cqw 1.6cqw;align-content:center;justify-items:center}
+.c-apps u{width:5.2cqw;height:5.2cqw;border-radius:1.4cqw;background:#ffffff26}
+.c-apps .app{grid-column:2;grid-row:2;display:grid;justify-items:center;gap:.8cqw}
+.c-apps .app span{width:6.6cqw;height:6.6cqw;border-radius:1.8cqw;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 .7cqw #fde68a,0 1.6cqw 3cqw -1cqw #000}
+.c-apps .app svg{width:4.8cqw;height:4.8cqw}
+.c-apps .app em{font:800 1.45cqw/1 var(--display);font-style:normal;color:#fff;white-space:nowrap}
+.c-dock{display:flex;justify-content:center;gap:1.6cqw;padding:1.3cqw;border-radius:2.4cqw;background:#ffffff1f}
+.c-dock u{width:4.4cqw;height:4.4cqw;border-radius:1.2cqw;background:#ffffff33}
+
+/* Lista numerada que corresponde a cada pantalla */
+.bonos-lista{list-style:none;padding:0;margin:0;display:grid;gap:1.15rem;counter-reset:b}
+.bonos-lista li{display:grid;grid-template-columns:34px 1fr;gap:.85rem;align-items:start}
+.bonos-lista li::before{counter-increment:b;content:counter(b);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ambar);color:#fff;font:800 .95rem/1 var(--display)}
+.bonos-lista h3{font-family:var(--display);font-weight:700;font-size:1.1rem;line-height:1.3;color:var(--tinta);letter-spacing:-.01em;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .55rem}
+.bonos-lista p{margin-top:.25rem;font-size:.98rem}
+.gratis{font:800 .68rem/1 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--verde);background:#22c55e1a;border:1px solid #22c55e66;padding:.3rem .5rem;border-radius:999px}
+
+html[data-tema="noche"] .vitrina-caja{background:radial-gradient(70% 55% at 92% 8%,#1e3a8a 0%,transparent 70%),radial-gradient(60% 50% at 0% 100%,#78350f59 0%,transparent 70%),linear-gradient(160deg,#111c33,#0d1830);border-color:var(--borde)}
+html[data-tema="noche"] .num{box-shadow:0 0 0 3px #111c33}
+html[data-tema="noche"] .marco{box-shadow:0 0 0 1px #ffffff26 inset,0 4cqw 7cqw -3.5cqw #000}
 html[data-tema="noche"] .gratis{color:#86efac}
-@media (min-width:860px){.regalos{grid-template-columns:repeat(3,1fr);gap:1.2rem}.regalo{padding:1.1rem 1.1rem 1.4rem}}
-@media (prefers-reduced-motion:reduce){.aviso,.chat-sop i,.inicio .app{opacity:1!important;transform:none!important}}
+@media (min-width:860px){
+  .vitrina-caja{grid-template-columns:.85fr 1.15fr;grid-template-areas:"cab vit" "lista vit";column-gap:3rem;row-gap:1.8rem;padding:3rem 3rem 3rem 3.25rem;align-items:start}
+  .bonos-cab{grid-area:cab;align-self:end}
+  .vitrina{grid-area:vit;align-self:center;margin:0}
+  .bonos-lista{grid-area:lista}
+}
 
 /* ---------- Precio (orden de trabajo) ---------- */
 .precio-sec{padding:1rem 0 4.75rem}
@@ -259,8 +277,6 @@ html[data-tema="noche"] .gratis{color:#86efac}
 .regular{width:100%;font-size:.95rem;color:#64748b}
 .regular s{text-decoration-color:#dc2626;text-decoration-thickness:2px}
 .lanzamiento{display:inline-block;font-size:.82rem;font-weight:800;letter-spacing:.02em;color:var(--ambar-osc);border:2px solid var(--ambar-osc);padding:.18rem .6rem;border-radius:8px;transform:rotate(-4deg)}
-.precio.en .lanzamiento{animation:sello .5s var(--rebote) .5s backwards}
-@keyframes sello{from{opacity:0;transform:rotate(-14deg) scale(1.6)}}
 .pasos{list-style:none;padding:0;display:grid;gap:1rem;counter-reset:p}
 .pasos li{position:relative;display:grid;grid-template-columns:32px 1fr;gap:.85rem;align-items:start}
 .pasos li::before{counter-increment:p;content:counter(p);width:32px;height:32px;border-radius:50%;background:var(--tinta);color:#fff;font-weight:800;font-size:.92rem;display:grid;place-items:center;font-variant-numeric:tabular-nums;position:relative;z-index:1}
@@ -271,22 +287,14 @@ html[data-tema="noche"] .gratis{color:#86efac}
 
 /* Escasez: talón con 3 cupos */
 .escasez{position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:auto 1fr;gap:.85rem;align-items:start;font-size:1rem;line-height:1.5;color:#7c2d12;background:linear-gradient(135deg,#fff7ed,#ffedd5);border:1px solid #fdba74;border-radius:18px;padding:1rem 1rem 1.05rem}
-.escasez::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 35%,#ffffffa6 50%,transparent 65%);transform:translateX(-110%)}
-.escasez.en::after{animation:barrido 4.5s var(--ease) 1.8s infinite}
 .escasez strong{color:#7c2d12}
 .escasez-ico{position:relative;width:40px;height:40px;border-radius:12px;background:#fed7aa;display:grid;place-items:center}
-.escasez-ico::before{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid var(--ambar);opacity:0}
-.escasez.en .escasez-ico::before{animation:onda 2s var(--ease) infinite}
 .escasez-ico svg{width:24px;height:24px;fill:none;stroke:var(--ambar-osc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.aguja{transform-box:view-box;transform-origin:12px 12px;animation:girar 6s linear infinite}
 .cupos{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:.15rem}
 .cupo{position:relative;height:12px;border-radius:999px;background:#fdba7440;overflow:hidden}
 .cupo::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,var(--ambar),#ea580c);transform:scaleX(0);transform-origin:left}
-.cupo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#fff8,transparent);transform:translateX(-100%)}
 .escasez.en .cupo::before{animation:llena .7s var(--ease) forwards;animation-delay:calc(.35s + var(--i) * .22s)}
-.escasez.en .cupo::after{animation:pulso-cupo 2.6s ease-in-out infinite;animation-delay:calc(1.4s + var(--i) * .18s)}
 @keyframes llena{to{transform:scaleX(1)}}
-@keyframes pulso-cupo{0%{transform:translateX(-100%)}60%,100%{transform:translateX(100%)}}
 
 /* Preguntas */
 .faq-sec{padding:0 0 4.5rem}
@@ -298,8 +306,6 @@ html[data-tema="noche"] .gratis{color:#86efac}
 .faq summary::after{content:"";flex:none;width:11px;height:11px;border-right:2.5px solid var(--azul);border-bottom:2.5px solid var(--azul);transform:rotate(45deg) translateY(-3px);transition:transform .3s var(--ease)}
 .faq details[open] summary::after{transform:rotate(225deg) translateY(-3px)}
 .faq p{padding:0 1.15rem 1.2rem;max-width:62ch}
-.faq details[open] p{animation:abre .4s var(--ease)}
-@keyframes abre{from{opacity:0;transform:translateY(-6px)}}
 
 footer{padding:2rem 0 2.5rem;color:var(--suave);font-size:.9rem;border-top:1px solid var(--borde)}
 .pie{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 1.5rem}
@@ -331,7 +337,7 @@ footer{padding:2rem 0 2.5rem;color:var(--suave);font-size:.9rem;border-top:1px s
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
-  .js .chat .aparece,.js [data-rv]{opacity:1;transform:none}
+  .js .chat .aparece{opacity:1;transform:none}
   .escasez .cupo::before{transform:none}
 }
 </style>
@@ -365,11 +371,11 @@ fbq('init','3377564299101094');fbq('track','PageView');
 
     <div class="heroe">
       <div>
-        <span class="para entra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5Z"/></svg>Para dueños de talleres</span>
-        <h1 class="entra" style="--d:.08s">Su WhatsApp contesta a los clientes del taller <span class="luna">mientras usted duerme</span></h1>
-        <p class="bajada entra" style="--d:.18s">Engrana les informa a sus clientes por WhatsApp el estado de su <span data-veh>vehículo</span> de forma automática, así ya no necesitan llamarle.</p>
-        <div class="accion entra" style="--d:.28s">
-          <a class="boton brilla js-wa" href="https://wa.me/50245931566?text=Hola%2C%20tengo%20un%20taller">
+        <span class="para"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5Z"/></svg>Para dueños de talleres</span>
+        <h1>Su WhatsApp contesta a los clientes del taller <span class="luna">mientras usted duerme</span></h1>
+        <p class="bajada" style="--d:.18s">Engrana les informa a sus clientes por WhatsApp el estado de su <span data-veh>vehículo</span> de forma automática, así ya no necesitan llamarle.</p>
+        <div class="accion" style="--d:.28s">
+          <a class="boton js-wa" href="https://wa.me/50245931566?text=Hola%2C%20tengo%20un%20taller">
             <svg aria-hidden="true"><use href="#wa"/></svg>Quiero probarlo en mi taller</a>
           <span class="sin-riesgo">Lo usa 30 días sin pagar y sin contrato.</span>
         </div>
@@ -412,24 +418,24 @@ fbq('init','3377564299101094');fbq('track','PageView');
 <main>
   <section class="problema" aria-labelledby="t-problema">
     <div class="envoltura">
-      <h2 id="t-problema" data-rv>Si usted contesta el teléfono del taller, esto ya lo vivió</h2>
+      <h2 id="t-problema">Si usted contesta el teléfono del taller, esto ya lo vivió</h2>
       <ul class="dolores">
-        <li data-rv>
+        <li>
           <span class="dolor-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span>
           <div><h3>Cada llamada lo saca de lo que está haciendo</h3><p>Está cobrando, recibiendo <span data-un>un vehículo</span> o armando una cotización y suena el teléfono. Es un cliente que pregunta si ya está su <span data-veh>vehículo</span>. Busca la orden, le contesta y al rato suena otra vez, con la misma pregunta.</p></div>
         </li>
-        <li data-rv style="--d:.08s">
+        <li>
           <span class="dolor-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></span>
           <div><h3>Cierra el taller pero el teléfono sigue sonando</h3><p>Los clientes que no llamaron en el día preguntan de noche o el domingo. Si no contesta, se molestan. Si contesta, no descansa.</p></div>
         </li>
-        <li data-rv style="--d:.16s">
+        <li>
           <span class="dolor-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m17 8 5 5M22 8l-5 5"/></svg></span>
           <div><h3>Si falta quien contesta, nadie sabe cómo va su <span data-veh-o>vehículo</span> ni en qué estado se encuentra</h3><p>Todo lo sabe una sola persona. El día que no llega, los clientes llaman y en el taller nadie les sabe decir cómo va su <span data-veh>vehículo</span>.</p></div>
         </li>
       </ul>
-      <p class="origen" data-rv="izq"><svg aria-hidden="true" style="color:var(--azul)"><use href="#rueda"/></svg><span>Engrana nació dentro de un taller en Guatemala, para dejar de contestar estas mismas llamadas.</span></p>
+      <p class="origen"><svg aria-hidden="true" style="color:var(--azul)"><use href="#rueda"/></svg><span>Engrana nació dentro de un taller en Guatemala, para dejar de contestar estas mismas llamadas.</span></p>
 
-      <div class="compara" role="table" aria-label="Hoy contra con Engrana" data-rv="zoom">
+      <div class="compara" role="table" aria-label="Hoy contra con Engrana">
         <div class="hoy cab" role="columnheader">Hoy</div><div class="con cab" role="columnheader">Con Engrana</div>
         <div class="hoy" role="cell">El cliente tiene que llamar para saber el estado actual de su <span data-veh>vehículo</span></div><div class="con" role="cell">El cliente escribe y WhatsApp contesta automáticamente</div>
         <div class="hoy" role="cell">La autorización se da de palabra</div><div class="con" role="cell">La autorización queda escrita con un botón</div>
@@ -440,17 +446,17 @@ fbq('init','3377564299101094');fbq('track','PageView');
 
   <section class="dia-sec" aria-labelledby="t-beneficios">
     <div class="envoltura">
-      <h2 id="t-beneficios" data-rv>Nunca más vuelva a contestar la misma pregunta todo el día</h2>
+      <h2 id="t-beneficios">Nunca más vuelva a contestar la misma pregunta todo el día</h2>
       <ul class="beneficios">
-        <li data-rv>
+        <li>
           <span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span>
           <div><h3>Avisos automáticos por WhatsApp</h3><p>El cliente ve el avance sin llamar y usted no deja lo que está haciendo para contestar.</p></div>
         </li>
-        <li data-rv style="--d:.08s">
+        <li>
           <span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6"/><path d="m9 15 2 2 4-4"/></svg></span>
           <div><h3>Cotización que se autoriza por escrito</h3><p>Lo que hoy se autoriza en una llamada y no queda en ningún lado, ahora queda guardado con un botón. Así nadie le discute después lo que se cobró.</p></div>
         </li>
-        <li data-rv style="--d:.16s">
+        <li>
           <span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
           <div><h3>Recepción con fotos y dibujo <span data-del>del vehículo</span></h3><p>Queda constancia de cómo entró, por si alguien reclama un rayón.</p></div>
         </li>
@@ -460,7 +466,7 @@ fbq('init','3377564299101094');fbq('track','PageView');
 
   <section class="ia-sec" aria-labelledby="t-ia">
     <div class="envoltura">
-      <div class="ia" data-rv="zoom">
+      <div class="ia">
         <svg class="ia-engranaje" aria-hidden="true" style="color:#93c5fd"><use href="#rueda"/></svg>
         <span class="etiqueta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z"/></svg>Plan Pro con IA</span>
         <h2 id="t-ia">La inteligencia artificial atiende por usted</h2>
@@ -475,30 +481,62 @@ fbq('init','3377564299101094');fbq('track','PageView');
 
   <section class="bonos-sec" aria-labelledby="t-bonos">
     <div class="envoltura">
-      <div class="bonos-cab" data-rv>
-        <span class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="1.5"/><path d="M12 11v10M3 7h18v4H3zM12 7c-1.5-3-5-3.5-5-1.5S10 7 12 7c2 0 5 .5 5-1.5S13.5 4 12 7z"/></svg>Incluido en su Plan Pro con IA</span>
-        <h2 id="t-bonos">Y de regalo, también recibe</h2>
+      <div class="vitrina-caja">
+        <div class="bonos-cab">
+          <span class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="1.5"/><path d="M12 11v10M3 7h18v4H3zM12 7c-1.5-3-5-3.5-5-1.5S10 7 12 7c2 0 5 .5 5-1.5S13.5 4 12 7z"/></svg>Incluido en su Plan Pro con IA</span>
+          <h2 id="t-bonos">Y de regalo, también recibe</h2>
+        </div>
+
+        <div class="vitrina" aria-hidden="true">
+          <figure class="disp monitor">
+            <span class="num">1</span>
+            <div class="marco"><div class="pant">
+              <div class="m-lado"><svg><use href="#engrana"/></svg><i></i><i></i><i></i><i></i></div>
+              <div class="m-cuerpo">
+                <span class="m-titulo">Panel de control</span>
+                <div class="m-aviso"><span class="ok"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span><span><b>Nueva mejora instalada</b><small>Ya está lista en su sistema</small></span><em>Sin costo</em></div>
+                <div class="m-fila"><span><i></i><i></i></span><em class="listo">Reparado</em></div>
+                <div class="m-fila"><span><i></i><i></i></span><em>En proceso</em></div>
+                <div class="m-fila"><span><i></i><i></i></span><em>En proceso</em></div>
+              </div>
+            </div></div>
+            <div class="cuello"></div><div class="pata"></div>
+          </figure>
+
+          <figure class="disp tableta">
+            <span class="num">2</span>
+            <div class="marco"><div class="pant">
+              <div class="t-cab"><span class="av"><svg><use href="#engrana"/></svg></span><span><b>Soporte Engrana</b><small>en línea</small></span></div>
+              <div class="t-chat">
+                <i class="yo">Cómo agrego a otro técnico</i>
+                <i class="eng">Con gusto, se lo dejamos listo ahorita ✓</i>
+                <i class="yo">Muchas gracias</i>
+              </div>
+            </div></div>
+          </figure>
+
+          <figure class="disp celu">
+            <span class="num">3</span>
+            <div class="marco"><div class="pant">
+              <span class="c-hora">9:41</span>
+              <div class="c-apps"><u></u><u></u><u></u><u></u><span class="app"><span><svg><use href="#engrana"/></svg></span><em>Engrana</em></span><u></u><u></u><u></u><u></u></div>
+              <div class="c-dock"><u></u><u></u><u></u></div>
+            </div></div>
+          </figure>
+        </div>
+
+        <ol class="bonos-lista">
+          <li><div><h3>Actualizaciones constantes y mejoras <span class="gratis">Sin costo</span></h3><p>Cada mejora que le hacemos al sistema le llega sola. No paga más ni tiene que instalar nada.</p></div></li>
+          <li><div><h3>Soporte personalizado para usted y su taller</h3><p>Nos escribe por WhatsApp y le ayudamos directo con lo que necesite su taller.</p></div></li>
+          <li><div><h3>Aplicación instalable en su celular <span class="gratis">Gratis</span></h3><p>Queda en la pantalla de su celular como cualquier otra aplicación. La abre con un toque.</p></div></li>
+        </ol>
       </div>
-      <ul class="regalos">
-        <li class="regalo" data-rv style="--d:.05s">
-          <div class="maqueta" aria-hidden="true"><span class="reloj-hora">9:41</span><div class="aviso"><span class="mini-logo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span><div><b>Engrana</b><span>Nueva mejora lista en su sistema</span></div></div></div>
-          <div><h3>Actualizaciones constantes y mejoras <span class="gratis">Sin costo</span></h3><p>Cada mejora que le hacemos al sistema le llega sola. No paga más ni tiene que instalar nada.</p></div>
-        </li>
-        <li class="regalo" data-rv style="--d:.15s">
-          <div class="maqueta" aria-hidden="true"><div class="chat-sop"><i class="yo">Cómo agrego a otro técnico</i><i class="eng">Con gusto, se lo dejamos listo ahorita ✓</i></div></div>
-          <div><h3>Soporte personalizado para usted y su taller</h3><p>Nos escribe por WhatsApp y le ayudamos directo con lo que necesite su taller.</p></div>
-        </li>
-        <li class="regalo" data-rv style="--d:.25s">
-          <div class="maqueta" aria-hidden="true"><div class="inicio"><u></u><u></u><u></u><u></u><u></u><span class="app"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg><em>Engrana</em></span><u></u><u></u></div></div>
-          <div><h3>Aplicación instalable en su celular <span class="gratis">Gratis</span></h3><p>Queda en la pantalla de su celular como cualquier otra aplicación. La abre con un toque.</p></div>
-        </li>
-      </ul>
     </div>
   </section>
 
   <section class="precio-sec" aria-labelledby="t-precio" id="precio">
     <div class="envoltura">
-      <div class="precio" data-rv>
+      <div class="precio">
         <div>
           <h2 id="t-precio">Cómo poner su WhatsApp a contestarle a los clientes del taller de día y de noche</h2>
         </div>
@@ -517,7 +555,7 @@ fbq('init','3377564299101094');fbq('track','PageView');
         <div class="accion accion-precio">
           <a class="boton js-wa" href="https://wa.me/50245931566?text=Hola%2C%20tengo%20un%20taller">
             <svg aria-hidden="true"><use href="#wa"/></svg>Quiero probarlo en mi taller</a>
-          <div class="escasez" data-rv>
+          <div class="escasez" id="escasez">
             <span class="escasez-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><g class="aguja"><path d="M12 7v5l3 2"/></g></svg></span>
             <span><strong>Recibimos 3 talleres nuevos por mes.</strong> Si este mes ya se llenaron, lo dejamos apartado para el siguiente.</span>
             <span class="cupos" aria-hidden="true"><i class="cupo" style="--i:0"></i><i class="cupo" style="--i:1"></i><i class="cupo" style="--i:2"></i></span>
@@ -529,7 +567,7 @@ fbq('init','3377564299101094');fbq('track','PageView');
 
   <section class="faq-sec" aria-labelledby="t-faq">
     <div class="envoltura">
-      <h2 id="t-faq" data-rv>Preguntas frecuentes</h2>
+      <h2 id="t-faq">Preguntas frecuentes</h2>
       <div class="faq">
         <details><summary>Mis clientes casi no escriben, mejor llaman</summary><p>Pero sí usan WhatsApp todos los días. Cuando el taller les contesta al momento por ahí, dejan de llamar.</p></details>
         <details><summary>¿Tengo que cambiar mi número de WhatsApp?</summary><p>Le recomendamos usar WhatsApp Business, para atender mejor a sus clientes. Si quiere conservar su número, también se puede. La inteligencia artificial distingue si el mensaje es una venta, una cotización o una consulta del taller.</p></details>
@@ -548,7 +586,7 @@ fbq('init','3377564299101094');fbq('track','PageView');
 </footer>
 
 <div class="fijo" id="fijo">
-  <a class="boton brilla js-wa" href="https://wa.me/50245931566?text=Hola%2C%20tengo%20un%20taller">
+  <a class="boton js-wa" href="https://wa.me/50245931566?text=Hola%2C%20tengo%20un%20taller">
     <svg aria-hidden="true"><use href="#wa"/></svg>Quiero probarlo en mi taller</a>
 </div>
 
@@ -608,16 +646,13 @@ fbq('init','3377564299101094');fbq('track','PageView');
 })();
 </script>
 <script>
-// Apariciones al hacer scroll (solo transform y opacity) y animación de los 3 cupos
+// Los 3 cupos se llenan una sola vez al llegar al precio
 (function () {
-  var piezas = document.querySelectorAll('[data-rv]');
-  function mostrar(e) { e.classList.add('en'); }
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { piezas.forEach(mostrar); return; }
-  var io = new IntersectionObserver(function (es) {
-    // También se muestra si ya quedó arriba de la pantalla (desplazamiento rápido que lo saltó)
-    es.forEach(function (e) { if (e.isIntersecting || e.boundingClientRect.top < 0) { mostrar(e.target); io.unobserve(e.target); } });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
-  piezas.forEach(function (e) { io.observe(e); });
+  var e = document.getElementById('escasez');
+  if (!e) return;
+  if (!('IntersectionObserver' in window)) { e.classList.add('en'); return; }
+  var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { e.classList.add('en'); io.disconnect(); } }, { threshold: .4 });
+  io.observe(e);
 })();
 </script>
 </body>
