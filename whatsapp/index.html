@@ -345,7 +345,12 @@ footer{padding:2rem 0 2.5rem;color:var(--suave);font-size:.9rem;border-top:1px s
 <!-- Píxel de Meta: Engrana Embudo -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','3377564299101094');fbq('track','PageView');
+// ?prueba=1: modo de pruebas de Alejandro. No manda PageView ni los eventos del botón al píxel.
+// Se recuerda en esta pestaña (sessionStorage) aunque se recargue o se vuelva sin el parámetro. ?prueba=0 lo apaga.
+(function(){var K='engranaPrueba',p=new URLSearchParams(location.search).get('prueba'),on=p==='1';
+try{if(p==='1')sessionStorage.setItem(K,'1');else if(p==='0')sessionStorage.removeItem(K);else on=sessionStorage.getItem(K)==='1'}catch(e){}
+window.engranaPrueba=on})();
+fbq('init','3377564299101094');if(!window.engranaPrueba)fbq('track','PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=3377564299101094&ev=PageView&noscript=1"></noscript>
 </head>
@@ -601,14 +606,29 @@ fbq('init','3377564299101094');fbq('track','PageView');
   var nombreEvento = 'ToqueWhatsApp' + (tipo === 'carros' ? 'Vehiculos' : esMoto ? 'Motocicletas' : 'General');
   var url = 'https://wa.me/' + NUMERO + '?text=' + encodeURIComponent(texto);
   var esperando = false;
+
+  // Modo prueba (se decide arriba, junto al píxel): aquí solo se muestra el aviso y se omiten los eventos del botón
+  var prueba = !!window.engranaPrueba;
+  if (prueba) {
+    var aviso = document.createElement('div');
+    aviso.textContent = 'MODO PRUEBA · no cuenta en Meta';
+    aviso.setAttribute('role', 'status');
+    aviso.style.cssText = 'position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:99999;background:#facc15;color:#1f2937;font:800 12px/1 Nunito,system-ui,sans-serif;padding:7px 12px;border-radius:999px;box-shadow:0 2px 10px #0004;pointer-events:none;white-space:nowrap';
+    document.body.appendChild(aviso);
+  }
+
   document.querySelectorAll('.js-wa').forEach(function (a) {
     a.href = url;
     // Contact se mantiene igual (la campaña optimiza con él); el evento propio separa los toques por tipo en Events Manager
     // Se mandan los eventos y se espera 300 ms antes de abrir WhatsApp, para que no se corte el envío del evento propio
     a.addEventListener('click', function (e) {
-      if (typeof fbq !== 'function') return;
-      fbq('track', 'Contact', { content_category: etiqueta });
-      fbq('trackCustom', nombreEvento);
+      if (prueba) {
+        console.info('[Engrana] modo prueba: Contact y ' + nombreEvento + ' NO se enviaron');
+      } else {
+        if (typeof fbq !== 'function') return;
+        fbq('track', 'Contact', { content_category: etiqueta });
+        fbq('trackCustom', nombreEvento);
+      }
       if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       if (esperando) return;
