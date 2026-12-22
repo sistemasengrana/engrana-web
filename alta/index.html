@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Engrana · Datos de su taller</title>
+<style>
+:root{--azul:#1d4ed8;--tinta:#111827;--gris:#5b6472;--borde:#d9dee7;--fondo:#f4f6fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.45 system-ui,Segoe UI,Roboto,sans-serif}
+main{max-width:680px;margin:0 auto;padding:16px 14px 190px}
+h1{font-size:26px;margin:8px 0 4px;letter-spacing:-.02em}
+h2{font-size:18px;margin:0 0 4px}
+.sub{color:var(--gris);margin:0 0 14px;font-size:14px}
+section{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:16px;margin:12px 0}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--borde);border-radius:10px;background:#fff;color:inherit}
+textarea{min-height:76px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #93b4ff;outline-offset:1px}
+.barra{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--borde);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.barra div{max-width:680px;margin:0 auto;display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:13px 14px;cursor:pointer}
+#wa{background:#157f3b;color:#fff;flex:1 1 100%}
+#copiar{background:var(--azul);color:#fff;flex:1}
+#borrar{background:#e8ebf1;color:var(--tinta)}
+#estado{flex:1 1 100%;margin:0;font-size:13px;color:var(--gris);min-height:1.2em}
+</style>
+</head>
+<body>
+<main>
+<h1>Datos de su taller</h1>
+<p class="sub">Llene lo que sepa. Lo que quede vacío lo vemos en la llamada. Lo escrito queda guardado en este aparato. No escriba contraseñas, PIN ni datos de tarjetas.</p>
+<form id="f" autocomplete="off"></form>
+</main>
+<div class="barra"><div>
+<button type="button" id="wa">Enviar a Engrana por WhatsApp</button>
+<button type="button" id="copiar">Copiar todo</button>
+<button type="button" id="borrar">Borrar</button>
+<p id="estado" role="status"></p>
+</div></div>
+<script>
+(function(){
+var SI=['','Sí','No','No sé'];
+var SECCIONES=[
+['Su taller','Esto sale en sus órdenes y cotizaciones.',[
+ ['taller','Nombre del taller como quiere que salga'],
+ ['admin','Quién lo va a administrar'],
+ ['tel','Teléfono del taller'],
+ ['correo','Correo (si tiene)'],
+ ['dir','Dirección y cómo llegar','area'],
+ ['maps','Enlace de Google Maps (si tiene)'],
+ ['logo','Tiene logotipo (mándenos la imagen por WhatsApp)',SI],
+ ['color','Color que identifica a su taller']]],
+['Su gente y sus áreas','',[
+ ['trab','Trabajadores, uno por línea con su área','area','Juan Pérez, mecánica\nLuis López, electricidad'],
+ ['areas','Áreas del taller','area','Mecánica, electricidad, pintura, lavado'],
+ ['lista','Quién registra las órdenes']]],
+['Sus órdenes','',[
+ ['numero','En qué número de orden va hoy (si numera)'],
+ ['recibe','Qué anota cuando recibe una motocicleta o vehículo','area','Casco, espejos, llaves, tarjeta de circulación'],
+ ['parqueo','Cobra resguardo por día si no la recogen, y desde cuándo'],
+ ['revision','Cuánto cobra la revisión si no autorizan el trabajo'],
+ ['servicios','Trabajos que más hace y lo que cobra por cada uno','area','Servicio menor Q150\nCambio de aceite Q60']]],
+['Su WhatsApp','Para que conteste solo necesita WhatsApp Business (la aplicación gratis, no el WhatsApp normal).',[
+ ['wanum','Número de WhatsApp que usan sus clientes'],
+ ['watipo','Qué aplicación usa ese número',['','WhatsApp Business','WhatsApp normal','No sé']],
+ ['watiempo','Hace cuánto usa ese número en el taller'],
+ ['fb','Tiene una cuenta de Facebook para el taller y puede entrar a ella',SI],
+ ['pc','Tiene una computadora para el día de la conexión',SI],
+ ['difusion','Usa listas de difusión',SI],
+ ['horario','Horario de atención','area','Lunes a viernes 8 a 17\nSábado 8 a 12'],
+ ['feriados','Días que cierra además de los domingos'],
+ ['excluir','Números que el bot NO debe contestar (familia, empleados, proveedores)','area','Nombre y número, uno por línea']]],
+['Lo que el bot puede contestar','El bot solo dice lo que usted escriba aquí. Lo que no sepa se lo pasa a una persona.',[
+ ['ofrece','Servicios, marcas y repuestos que maneja','area'],
+ ['pagos','Formas de pago que acepta'],
+ ['garantia','Garantía que da','area'],
+ ['dar','Qué montos puede decir el bot y cuáles no','area'],
+ ['preguntas','Preguntas que más le hacen y cómo las contesta usted','area','Hacen servicio a domicilio. No, solo en el taller'],
+ ['cuentas','Cuenta para depósitos, solo si quiere que el bot la mande (banco, tipo, número, a nombre de quién)','area'],
+ ['mant','Cada cuántos meses quiere recordar el mantenimiento a sus clientes',['','No quiero recordatorios','1 mes','3 meses','6 meses','12 meses']]]]
+];
+var CLAVE='engrana_alta_v1', f=document.getElementById('f'), estado=document.getElementById('estado');
+function el(t,p,txt){var e=document.createElement(t);if(txt)e.textContent=txt;p.appendChild(e);return e;}
+SECCIONES.forEach(function(s){
+ var sec=el('section',f);el('h2',sec,s[0]);if(s[1])el('p',sec,s[1]).className='sub';
+ s[2].forEach(function(c){
+  var id=c[0],tipo=c[2],i;el('label',sec,c[1]).htmlFor=id;
+  if(Array.isArray(tipo)){i=el('select',sec);tipo.forEach(function(o){el('option',i,o||'Elija').value=o;});}
+  else if(tipo==='area'){i=el('textarea',sec);}
+  else{i=el('input',sec);i.type='text';}
+  i.id=id;if(c[3])i.placeholder=c[3];
+ });
+});
+var campos=[].slice.call(f.querySelectorAll('input,select,textarea'));   // antes de crear el cuadro de copia manual
+var previo={};
+try{previo=JSON.parse(localStorage.getItem(CLAVE))||{};}catch(e){estado.textContent='Este navegador no guarda el avance. Envíe antes de cerrar.';}
+var url=new URLSearchParams(location.search);
+campos.forEach(function(i){i.value=previo[i.id]||url.get(i.id)||'';});
+f.addEventListener('input',function(){
+ var d={};campos.forEach(function(i){d[i.id]=i.value;});
+ try{localStorage.setItem(CLAVE,JSON.stringify(d));}catch(e){estado.textContent='No se pudo guardar el avance. Envíe antes de cerrar.';}
+});
+f.addEventListener('submit',function(e){e.preventDefault();});
+function resumen(){
+ var t='FICHA DEL TALLER · Engrana\n',hay=false;
+ SECCIONES.forEach(function(s){
+  var b='';s[2].forEach(function(c){var v=document.getElementById(c[0]).value.trim();if(v){b+='- '+c[1].split(' (')[0]+': '+v+'\n';hay=true;}});
+  if(b)t+='\n*'+s[0]+'*\n'+b;
+ });
+ return hay?t:'';
+}
+function copiar(t,ok){
+ function manual(){
+  var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();
+  var bien=false;try{bien=document.execCommand('copy');}catch(e){}
+  if(bien){a.remove();estado.textContent=ok;return;}
+  var viejo=document.getElementById('manual');if(viejo)viejo.remove();
+  a.id='manual';a.readOnly=true;f.appendChild(a);a.scrollIntoView();a.select();
+  estado.textContent='No se pudo copiar solo. Mantenga presionado el texto marcado, cópielo y péguelo en WhatsApp.';
+ }
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(function(){estado.textContent=ok;},manual);else manual();
+}
+document.getElementById('copiar').onclick=function(){
+ var t=resumen();if(!t){estado.textContent='Todavía no ha llenado nada.';return;}
+ copiar(t,'Copiado. Péguelo en el chat de WhatsApp.');
+};
+document.getElementById('wa').onclick=function(){
+ var t=resumen();if(!t){estado.textContent='Todavía no ha llenado nada.';return;}
+ var u='https://wa.me/50245931566?text='+encodeURIComponent(t);
+ if(u.length>6000){copiar(t,'La ficha es larga. Ya quedó copiada, péguela en el chat que se abre.');u='https://wa.me/50245931566';}
+ else estado.textContent='Se abre WhatsApp. Toque enviar para que nos llegue.';
+ window.open(u,'_blank','noopener');
+};
+document.getElementById('borrar').onclick=function(){
+ if(!confirm('Se borra todo lo escrito. Continuar'))return;
+ try{localStorage.removeItem(CLAVE);}catch(e){}
+ campos.forEach(function(i){i.value='';});estado.textContent='Borrado.';
+};
+})();
+</script>
+</body>
+</html>
