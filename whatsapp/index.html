@@ -340,6 +340,15 @@ footer{padding:2rem 0 2.5rem;color:var(--suave);font-size:.9rem;border-top:1px s
   .js .chat .aparece{opacity:1;transform:none}
   .escasez .cupo::before{transform:none}
 }
+/* Celulares chicos: botón principal en una línea; en pantallas bajas, portada más compacta */
+@media (max-width:374px){.heroe .boton{white-space:nowrap;padding-inline:.8rem;font-size:clamp(.95rem,4.3vw,1.1rem)}}
+@media (max-width:519px) and (max-height:620px){
+  .barra{padding:.6rem 0}
+  .heroe{padding-top:.35rem}
+  .heroe h1{font-size:1.8rem;margin-top:.65rem}
+  .heroe .bajada{font-size:1rem;line-height:1.5;margin-top:.65rem}
+  .heroe .accion{margin-top:1rem}
+}
 </style>
 <meta name="robots" content="noindex">
 <!-- Píxel de Meta: Engrana Embudo -->
